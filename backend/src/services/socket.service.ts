@@ -3,6 +3,8 @@ import http from 'http';
 import { verifyToken } from '../utils/jwt';
 import { prisma } from '../config/database';
 import { NotificationType } from '@prisma/client';
+import { MessageService } from './message.service';
+import { AppError } from '../utils/AppError';
 
 export class SocketService {
   private static io: SocketIOServer | null = null;
@@ -31,14 +33,14 @@ export class SocketService {
 
         const user = await prisma.user.findUnique({
           where: { id: Number(decoded.userId) },
-          select: { status: true },
+          select: { status: true, role: true },
         });
 
         if (!user || user.status !== 'ACTIVE') {
           return next(new Error('User account is deactivated or not found'));
         }
 
-        socket.data = { userId: Number(decoded.userId) };
+        socket.data = { userId: Number(decoded.userId), role: user.role };
         next();
       } catch {
         return next(new Error('Authentication failed'));
@@ -67,50 +69,56 @@ export class SocketService {
       });
 
       // --- Messaging System ---
-      socket.on('joinProject', (projectId: string | number) => {
-        socket.join(`project_${projectId}`);
-        console.log(`[WS] User ${userId} joined project_${projectId}`);
-      });
+      // Joining a room and sending messages check project access (see MessageService)
+      socket.on('joinProject', (projectId: unknown) => this.handleJoinProject(socket, projectId));
 
       socket.on('leaveProject', (projectId: string | number) => {
         socket.leave(`project_${projectId}`);
         console.log(`[WS] User ${userId} left project_${projectId}`);
       });
 
-      socket.on('sendMessage', async (data: { projectId: number, content: string }) => {
-        try {
-          // Verify user access (simplistic for socket, controller handles initial auth)
-          // Save message to DB
-          const savedMessage = await prisma.message.create({
-            data: {
-              projectId: data.projectId,
-              senderId: userId,
-              content: data.content
-            },
-            include: {
-              sender: {
-                select: {
-                  id: true,
-                  name: true,
-                  email: true,
-                  role: true
-                }
-              }
-            }
-          });
-
-          // Broadcast to the project room
-          this.io?.to(`project_${data.projectId}`).emit('receiveMessage', savedMessage);
-        } catch (error) {
-          console.error('[WS-MESSAGE] Error saving/sending message:', error);
-        }
-      });
+      socket.on('sendMessage', (data: unknown) => this.handleSendMessage(socket, data));
     });
 
     // Start background check for approaching deadlines
     this.startDeadlineCheck();
 
     return this.io;
+  }
+
+  private static projectRoom(projectId: number | string): string {
+    return `project_${projectId}`;
+  }
+
+  /** Joins the project's chat room if the user may use its chat; otherwise tells the user why not. */
+  public static async handleJoinProject(socket: Socket, projectId: unknown): Promise<void> {
+    const { userId, role } = socket.data;
+    try {
+      const id = await MessageService.assertCanUseChat(projectId, userId, role);
+      await socket.join(this.projectRoom(id));
+      console.log(`[WS] User ${userId} joined ${this.projectRoom(id)}`);
+    } catch (error) {
+      this.emitChatError(socket, error, 'Could not open this chat');
+    }
+  }
+
+  /** Saves a chat message and sends it to everyone in the project's room. */
+  public static async handleSendMessage(socket: Socket, data: unknown): Promise<void> {
+    const { userId, role } = socket.data;
+    const { projectId, content } = (data ?? {}) as { projectId?: unknown; content?: unknown };
+    try {
+      const message = await MessageService.sendMessage(projectId, content, userId, role);
+      this.broadcastToProject(message.projectId, 'receiveMessage', message);
+    } catch (error) {
+      this.emitChatError(socket, error, 'Message could not be sent');
+    }
+  }
+
+  private static emitChatError(socket: Socket, error: unknown, fallback: string): void {
+    if (!(error instanceof AppError)) {
+      console.error('[WS-MESSAGE] Chat error:', error);
+    }
+    socket.emit('chatError', { message: error instanceof AppError ? error.message : fallback });
   }
 
   public static emitToUser(userId: number, event: string, data: unknown): void {
@@ -134,7 +142,7 @@ export class SocketService {
 
   public static broadcastToProject(projectId: number | string, event: string, data: unknown): void {
     if (this.io) {
-      this.io.to(`project_${projectId}`).emit(event, data);
+      this.io.to(this.projectRoom(projectId)).emit(event, data);
     }
   }
 
