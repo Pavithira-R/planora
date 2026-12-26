@@ -3,8 +3,6 @@ import { verifyToken } from '../utils/jwt';
 import { prisma } from '../config/database';
 import { AppError } from '../utils/AppError';
 
-import { Role } from '@prisma/client';
-
 // Express requests carry the logged-in user (see src/types/express.d.ts).
 // This name is kept so handlers can say they expect an authenticated request.
 export type AuthenticatedRequest = Request;
@@ -28,7 +26,7 @@ export const authenticateUser = async (
 
     try {
       decoded = verifyToken(token);
-    } catch (err) {
+    } catch {
       throw new AppError('Invalid or expired authentication token', 401);
     }
 

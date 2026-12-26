@@ -3,7 +3,6 @@ import { CommentService } from '../services/comment.service';
 import { AuthenticatedRequest } from '../middlewares/auth.middleware';
 import { AppError } from '../utils/AppError';
 import { SocketService } from '../services/socket.service';
-import { Role } from '@prisma/client';
 
 export class CommentController {
   // POST /api/tasks/:id/comments
@@ -63,7 +62,7 @@ export class CommentController {
       }
 
       const { content } = req.body;
-      const comment = await CommentService.updateComment(commentId, content, req.user!.id, req.user!.role);
+      const comment = await CommentService.updateComment(commentId, content, req.user!.id);
 
       res.status(200).json({
         success: true,

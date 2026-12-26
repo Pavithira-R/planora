@@ -4,6 +4,7 @@ import { StorageService } from '../services/storage.service';
 import { AuthenticatedRequest } from '../middlewares/auth.middleware';
 import { AppError } from '../utils/AppError';
 import { Role } from '@prisma/client';
+import fs from 'fs';
 import { prisma } from '../config/database';
 
 export class AttachmentController {
@@ -173,7 +174,6 @@ export class AttachmentController {
 
       // If it is an old file stored on disk
       if (!attachment.storageKey) {
-        const fs = require('fs');
         if (!fs.existsSync(attachment.fileUrl)) {
           throw new AppError('File not found on disk', 404);
         }

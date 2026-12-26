@@ -2,7 +2,7 @@ import bcrypt from 'bcryptjs';
 import crypto from 'crypto';
 import { prisma } from '../config/database';
 import { AppError } from '../utils/AppError';
-import { generateAccessToken, generateRefreshToken, verifyToken, verifyRefreshToken } from '../utils/jwt';
+import { generateAccessToken, generateRefreshToken, verifyRefreshToken } from '../utils/jwt';
 import { EmailService } from './email.service';
 import { Role, UserStatus } from '@prisma/client';
 import {
@@ -333,7 +333,7 @@ export class AuthService {
     let decoded: any;
     try {
       decoded = verifyRefreshToken(token);
-    } catch (err) {
+    } catch {
       throw new AppError('Invalid or expired refresh token', 401);
     }
 

@@ -1,6 +1,5 @@
 import { Request, Response, NextFunction } from 'express';
 import { prisma } from '../config/database';
-import bcrypt from 'bcryptjs';
 
 import { SystemLogger } from '../utils/logger';
 import { Role, UserStatus } from '@prisma/client';

@@ -40,7 +40,7 @@ export class SocketService {
 
         socket.data = { userId: Number(decoded.userId) };
         next();
-      } catch (error) {
+      } catch {
         return next(new Error('Authentication failed'));
       }
     });
