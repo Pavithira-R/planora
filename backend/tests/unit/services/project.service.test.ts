@@ -19,6 +19,8 @@ describe('ProjectService', () => {
   beforeEach(() => {
     sendNotification = vi.spyOn(SocketService, 'sendNotification').mockResolvedValue(undefined as never);
     vi.spyOn(SocketService, 'broadcastToProject').mockImplementation(() => {});
+    vi.spyOn(SocketService, 'removeUserFromProjectRoom').mockImplementation(() => {});
+    vi.spyOn(SocketService, 'closeProjectRoom').mockImplementation(() => {});
     prismaMock.project.findUnique.mockResolvedValue(PROJECT);
     prismaMock.user.findMany.mockResolvedValue([{ id: ADMIN_ID }]);
   });
@@ -197,6 +199,12 @@ describe('ProjectService', () => {
       expect(notifiedUsers()).toEqual([ADMIN_ID]);
     });
 
+    it('closes the project chat room so nobody receives its live chat', async () => {
+      await ProjectService.deleteProject(10, OWNER_ID, Role.PROJECT_MANAGER);
+
+      expect(SocketService.closeProjectRoom).toHaveBeenCalledWith(10);
+    });
+
     it('only lets the owner delete the project', async () => {
       await expect(ProjectService.deleteProject(10, MEMBER_ID, Role.PROJECT_MANAGER)).rejects.toMatchObject({
         statusCode: 403,
@@ -260,6 +268,12 @@ describe('ProjectService', () => {
 
       expect(prismaMock.projectMember.delete).toHaveBeenCalledWith({ where: { id: 30 } });
       expect(notifiedUsers()).toEqual([MEMBER_ID, 6]);
+    });
+
+    it('takes the removed member out of the project chat room', async () => {
+      await ProjectService.removeProjectMember(10, 30, OWNER_ID, Role.PROJECT_MANAGER);
+
+      expect(SocketService.removeUserFromProjectRoom).toHaveBeenCalledWith(MEMBER_ID, 10);
     });
 
     it('does not allow removing the project owner', async () => {

@@ -146,6 +146,20 @@ export class SocketService {
     }
   }
 
+  /** Takes a user out of a project's chat room on every tab they have open (e.g. after removal). */
+  public static removeUserFromProjectRoom(userId: number, projectId: number): void {
+    const socketIds = this.userSockets.get(userId);
+    if (!socketIds || !this.io) return;
+    for (const socketId of socketIds) {
+      this.io.in(socketId).socketsLeave(this.projectRoom(projectId));
+    }
+  }
+
+  /** Empties a project's chat room (e.g. when the project is deleted). */
+  public static closeProjectRoom(projectId: number): void {
+    this.io?.in(this.projectRoom(projectId)).socketsLeave(this.projectRoom(projectId));
+  }
+
   public static disconnectUser(userId: number): void {
     const socketIds = this.userSockets.get(userId);
     if (socketIds && this.io) {

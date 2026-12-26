@@ -228,6 +228,9 @@ export class ProjectService {
       data: { isDeleted: true }
     });
 
+    // Nobody receives the deleted project's live chat any more
+    SocketService.closeProjectRoom(projectId);
+
     // Notify all ADMIN users
     try {
       const admins = await prisma.user.findMany({ where: { role: Role.ADMIN }, select: { id: true } });
@@ -356,6 +359,9 @@ export class ProjectService {
     const deletedMember = await prisma.projectMember.delete({
       where: { id: memberIdToRemove },
     });
+
+    // The removed member stops receiving the project's live chat right away
+    SocketService.removeUserFromProjectRoom(deletedMember.userId, projectId);
 
     // Notify the removed member
     await SocketService.sendNotification(deletedMember.userId, {
