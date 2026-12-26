@@ -1,6 +1,6 @@
 import { prisma } from '../config/database';
 import { AppError } from '../utils/AppError';
-import { IN_ACTIVE_PROJECT } from '../utils/activeProject';
+import { COMMENT_IN_ACTIVE_PROJECT, IN_ACTIVE_PROJECT } from '../utils/activeProject';
 import { ActivityType, Role } from '@prisma/client';
 import { SocketService } from './socket.service';
 
@@ -109,7 +109,7 @@ export class CommentService {
 
   // ─── UPDATE COMMENT ──────────────────────────────────
   public static async updateComment(commentId: number, content: string, userId: number) {
-    const comment = await prisma.comment.findUnique({ where: { id: commentId } });
+    const comment = await prisma.comment.findUnique({ where: { id: commentId, ...COMMENT_IN_ACTIVE_PROJECT } });
     if (!comment) {
       throw new AppError('Comment not found', 404);
     }
@@ -143,7 +143,7 @@ export class CommentService {
 
   // ─── DELETE COMMENT ──────────────────────────────────
   public static async deleteComment(commentId: number, userId: number, userRole: Role) {
-    const comment = await prisma.comment.findUnique({ where: { id: commentId } });
+    const comment = await prisma.comment.findUnique({ where: { id: commentId, ...COMMENT_IN_ACTIVE_PROJECT } });
     if (!comment) {
       throw new AppError('Comment not found', 404);
     }
