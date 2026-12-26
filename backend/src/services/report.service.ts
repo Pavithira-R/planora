@@ -1,5 +1,6 @@
 import { prisma } from '../config/database';
 import { AppError } from '../utils/AppError';
+import { IN_ACTIVE_PROJECT } from '../utils/activeProject';
 
 export class ReportService {
   public static async generateReport(entity: string, filters: any = {}) {
@@ -69,7 +70,8 @@ export class ReportService {
   }
 
   private static async getTasksReport(filters: any) {
-    const where: any = {};
+    // Tasks of deleted projects are left out, like everywhere else in the app
+    const where: any = { ...IN_ACTIVE_PROJECT };
     if (filters.status) where.status = filters.status;
     if (filters.priority) where.priority = filters.priority;
 
