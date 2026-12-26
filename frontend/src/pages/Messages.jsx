@@ -1,9 +1,13 @@
 import { useState, useEffect, useRef } from 'react';
 import DashboardLayout from '../components/DashboardLayout';
 import { useAuth } from '../hooks/useAuth';
+import { useToast } from '../hooks/useToast';
 import projectService from '../services/projectService';
 import api from '../services/api';
 import { getSocket } from '../services/socket';
+
+// Same limit as the server (MAX_MESSAGE_LENGTH in the backend's message service)
+const MAX_MESSAGE_LENGTH = 2000;
 
 // Scrolls the chat to the newest message once it has been rendered
 const scrollToBottom = (endRef) => {
@@ -14,6 +18,7 @@ const scrollToBottom = (endRef) => {
 
 export default function Messages() {
   const { user } = useAuth();
+  const toast = useToast();
   const [projects, setProjects] = useState([]);
   const [activeProject, setActiveProject] = useState(null);
   const [messages, setMessages] = useState([]);
@@ -45,6 +50,20 @@ export default function Messages() {
     };
     fetchProjects();
   }, [user?.id, user?.role]);
+
+  // The server answers with chatError when it refuses to open a chat or send a message
+  useEffect(() => {
+    const socket = getSocket();
+    if (!socket) return;
+
+    const handleChatError = (error) => {
+      toast.error(error?.message || 'Something went wrong with the chat.');
+    };
+    socket.on('chatError', handleChatError);
+    return () => {
+      socket.off('chatError', handleChatError);
+    };
+  }, [toast]);
 
   useEffect(() => {
     if (!activeProject) return;
@@ -203,6 +222,7 @@ export default function Messages() {
                     value={newMessage}
                     onChange={(e) => setNewMessage(e.target.value)}
                     placeholder="Type a message..."
+                    maxLength={MAX_MESSAGE_LENGTH}
                     className="flex-1 bg-gray-50 border border-gray-200 text-gray-900 text-sm rounded-xl focus:ring-[#118B95] focus:border-[#118B95] block px-4 py-3 outline-none"
                   />
                   <button
