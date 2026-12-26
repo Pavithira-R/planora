@@ -40,7 +40,7 @@ const ENTITIES = {
   TASKS: {
     label: 'Tasks',
     filters: [
-      { key: 'status', label: 'Status', options: ['TODO', 'IN_PROGRESS', 'REVIEW', 'COMPLETED', 'BLOCKED'] },
+      { key: 'status', label: 'Status', options: ['BACKLOG', 'TODO', 'IN_PROGRESS', 'REVIEW', 'COMPLETED', 'BLOCKED'] },
       { key: 'priority', label: 'Priority', options: ['LOW', 'MEDIUM', 'HIGH'] },
     ],
     columns: [
