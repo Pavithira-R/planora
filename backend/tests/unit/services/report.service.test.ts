@@ -13,6 +13,29 @@ describe('ReportService', () => {
     await expect(ReportService.generateReport('INVOICES')).rejects.toMatchObject({ statusCode: 400 });
   });
 
+  it.each([
+    ['USERS', { role: 'SUPERUSER' }],
+    ['USERS', { status: 'BANNED' }],
+    ['PROJECTS', { status: 'LOST' }],
+    ['TASKS', { status: 'DONE' }],
+    ['TASKS', { priority: { not: 'LOW' } }],
+  ])('rejects an unknown filter value for %s %o before querying', async (entity, filters) => {
+    await expect(ReportService.generateReport(entity, filters)).rejects.toMatchObject({ statusCode: 400 });
+
+    expect(prismaMock.user.findMany).not.toHaveBeenCalled();
+    expect(prismaMock.project.findMany).not.toHaveBeenCalled();
+    expect(prismaMock.task.findMany).not.toHaveBeenCalled();
+  });
+
+  it('treats missing or empty filters as no filter', async () => {
+    await ReportService.generateReport('USERS', null);
+    await ReportService.generateReport('USERS', { role: '', status: undefined });
+
+    for (const [{ where }] of prismaMock.user.findMany.mock.calls) {
+      expect(where).toEqual({});
+    }
+  });
+
   describe('tasks report', () => {
     it('leaves out tasks of deleted projects', async () => {
       await ReportService.generateReport('TASKS');
