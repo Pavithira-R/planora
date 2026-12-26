@@ -12,52 +12,52 @@ import { Role } from '@prisma/client';
 const router = Router();
 
 // Apply auth to all task routes
-router.use(authenticateUser as any);
+router.use(authenticateUser);
 
 // ─── Task CRUD Routes ───────────────────────────────
 
 // GET /api/tasks → get all tasks (ADMIN read-all, PM/Collaborator member-based)
-router.get('/', checkRole([Role.ADMIN, Role.PROJECT_MANAGER, Role.COLLABORATOR]) as any, TaskController.getAllTasks);
+router.get('/', checkRole([Role.ADMIN, Role.PROJECT_MANAGER, Role.COLLABORATOR]), TaskController.getAllTasks);
 
 // GET /api/tasks/filter → filter tasks
-router.get('/filter', checkRole([Role.ADMIN, Role.PROJECT_MANAGER, Role.COLLABORATOR]) as any, TaskController.filterTasks);
+router.get('/filter', checkRole([Role.ADMIN, Role.PROJECT_MANAGER, Role.COLLABORATOR]), TaskController.filterTasks);
 
 // POST /api/tasks → create new task (PROJECT_MANAGER only)
-router.post('/', checkRole([Role.PROJECT_MANAGER]) as any, TaskController.createTask);
+router.post('/', checkRole([Role.PROJECT_MANAGER]), TaskController.createTask);
 
 // GET /api/tasks/collaborators → get all active collaborators in the system
-router.get('/collaborators', checkRole([Role.PROJECT_MANAGER]) as any, TaskController.getCollaborators);
+router.get('/collaborators', checkRole([Role.PROJECT_MANAGER]), TaskController.getCollaborators);
 
 // GET /api/tasks/:id → get single task
-router.get('/:id', checkRole([Role.ADMIN, Role.PROJECT_MANAGER, Role.COLLABORATOR]) as any, TaskController.getTaskById);
+router.get('/:id', checkRole([Role.ADMIN, Role.PROJECT_MANAGER, Role.COLLABORATOR]), TaskController.getTaskById);
 
 // PUT /api/tasks/:id → update task (PROJECT_MANAGER only)
-router.put('/:id', checkRole([Role.PROJECT_MANAGER]) as any, TaskController.updateTask);
+router.put('/:id', checkRole([Role.PROJECT_MANAGER]), TaskController.updateTask);
 
 // DELETE /api/tasks/:id → delete task (PROJECT_MANAGER only)
-router.delete('/:id', checkRole([Role.PROJECT_MANAGER]) as any, TaskController.deleteTask);
+router.delete('/:id', checkRole([Role.PROJECT_MANAGER]), TaskController.deleteTask);
 
 // ─── Extra Task Routes ──────────────────────────────
 
 // PATCH /api/tasks/:id/status → change status (PROJECT_MANAGER, COLLABORATOR)
-router.patch('/:id/status', checkRole([Role.PROJECT_MANAGER, Role.COLLABORATOR]) as any, TaskController.updateTaskStatus);
+router.patch('/:id/status', checkRole([Role.PROJECT_MANAGER, Role.COLLABORATOR]), TaskController.updateTaskStatus);
 
 // PATCH /api/tasks/:id/priority → change priority (PROJECT_MANAGER only)
-router.patch('/:id/priority', checkRole([Role.PROJECT_MANAGER]) as any, TaskController.updateTaskPriority);
+router.patch('/:id/priority', checkRole([Role.PROJECT_MANAGER]), TaskController.updateTaskPriority);
 
 // ─── Task Comment Routes ───────────────────────────
-router.post('/:id/comments', checkRole([Role.PROJECT_MANAGER, Role.COLLABORATOR]) as any, CommentController.addComment);
-router.get('/:id/comments', checkRole([Role.ADMIN, Role.PROJECT_MANAGER, Role.COLLABORATOR]) as any, CommentController.getCommentsForTask);
+router.post('/:id/comments', checkRole([Role.PROJECT_MANAGER, Role.COLLABORATOR]), CommentController.addComment);
+router.get('/:id/comments', checkRole([Role.ADMIN, Role.PROJECT_MANAGER, Role.COLLABORATOR]), CommentController.getCommentsForTask);
 
 // ─── Task Checklist (Subtask) Routes ───────────────
-router.get('/:id/subtasks', checkRole([Role.ADMIN, Role.PROJECT_MANAGER, Role.COLLABORATOR]) as any, SubtaskController.getSubtasks);
-router.post('/:id/subtasks', checkRole([Role.PROJECT_MANAGER, Role.COLLABORATOR]) as any, SubtaskController.addSubtask);
+router.get('/:id/subtasks', checkRole([Role.ADMIN, Role.PROJECT_MANAGER, Role.COLLABORATOR]), SubtaskController.getSubtasks);
+router.post('/:id/subtasks', checkRole([Role.PROJECT_MANAGER, Role.COLLABORATOR]), SubtaskController.addSubtask);
 
 // ─── Task Label Routes ─────────────────────────────
-router.put('/:id/labels', checkRole([Role.PROJECT_MANAGER]) as any, LabelController.setTaskLabels);
+router.put('/:id/labels', checkRole([Role.PROJECT_MANAGER]), LabelController.setTaskLabels);
 
 // ─── Task Attachment Routes ────────────────────────
-router.post('/:id/attachments', checkRole([Role.ADMIN, Role.PROJECT_MANAGER, Role.COLLABORATOR]) as any, uploadMiddleware.single('file'), AttachmentController.uploadAttachment);
-router.get('/:id/attachments', checkRole([Role.ADMIN, Role.PROJECT_MANAGER, Role.COLLABORATOR]) as any, AttachmentController.getTaskAttachments);
+router.post('/:id/attachments', checkRole([Role.ADMIN, Role.PROJECT_MANAGER, Role.COLLABORATOR]), uploadMiddleware.single('file'), AttachmentController.uploadAttachment);
+router.get('/:id/attachments', checkRole([Role.ADMIN, Role.PROJECT_MANAGER, Role.COLLABORATOR]), AttachmentController.getTaskAttachments);
 
 export default router;

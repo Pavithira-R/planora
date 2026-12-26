@@ -1,4 +1,4 @@
-import { Router } from 'express';
+import { Router, type Request, type Response } from 'express';
 import { AuthController } from '../controllers/auth.controller';
 import { authenticateUser } from '../middlewares/auth.middleware';
 import {
@@ -20,11 +20,11 @@ router.post('/reset-password', ...resetCodeLimiters, AuthController.resetPasswor
 router.post('/refresh-token', AuthController.refreshToken);
 
 // Protected routes (requires valid JWT token)
-router.get('/me', authenticateUser as any, AuthController.getMe);
-router.put('/profile', authenticateUser as any, AuthController.updateProfile);
-router.put('/change-password', authenticateUser as any, AuthController.changePassword);
-router.post('/first-login-reset', authenticateUser as any, AuthController.firstLoginReset);
-router.get('/test', authenticateUser as any, (req: any, res: any) => {
+router.get('/me', authenticateUser, AuthController.getMe);
+router.put('/profile', authenticateUser, AuthController.updateProfile);
+router.put('/change-password', authenticateUser, AuthController.changePassword);
+router.post('/first-login-reset', authenticateUser, AuthController.firstLoginReset);
+router.get('/test', authenticateUser, (req: Request, res: Response) => {
   res.status(200).json({
     success: true,
     message: 'Authentication test route successful',

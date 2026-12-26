@@ -2,6 +2,7 @@ import { prisma } from '../config/database';
 import { AppError } from '../utils/AppError';
 import { IN_ACTIVE_PROJECT } from '../utils/activeProject';
 import { ActivityType, Role } from '@prisma/client';
+import fs from 'fs';
 import { SocketService } from './socket.service';
 import { StorageService } from './storage.service';
 
@@ -17,15 +18,11 @@ export class AttachmentService {
     userId: number,
     userRole: Role
   ) {
-    let finalProjectId = projectId;
-
     if (taskId) {
       const task = await prisma.task.findUnique({ where: { id: taskId, ...IN_ACTIVE_PROJECT } });
       if (!task) {
         throw new AppError('Task not found', 404);
       }
-      finalProjectId = task.projectId;
-
       if (userRole === Role.COLLABORATOR) {
         const assignment = await prisma.taskAssignment.findUnique({
           where: { taskId_userId: { taskId, userId } },
@@ -200,7 +197,6 @@ export class AttachmentService {
       await StorageService.deleteFile(attachment.storageKey);
     } else {
       // Backward compatibility for old disk files
-      const fs = require('fs');
       if (fs.existsSync(attachment.fileUrl)) {
         try {
           fs.unlinkSync(attachment.fileUrl);

@@ -1,8 +1,34 @@
+import { Prisma, Priority, ProjectStatus, Role, Status, UserStatus } from '@prisma/client';
 import { prisma } from '../config/database';
 import { AppError } from '../utils/AppError';
+import { IN_ACTIVE_PROJECT } from '../utils/activeProject';
+
+/** Filters sent with a report request; each one is optional. */
+export interface ReportFilters {
+  role?: unknown;
+  status?: unknown;
+  priority?: unknown;
+}
+
+/**
+ * Returns the filter value if it is one of the allowed values, or undefined when it is empty.
+ * Anything else is refused with 400, instead of reaching the database and failing there.
+ */
+const allowedValue = <T extends Record<string, string>>(
+  allowed: T,
+  value: unknown,
+  field: string
+): T[keyof T] | undefined => {
+  if (value === undefined || value === null || value === '') return undefined;
+  if (typeof value === 'string' && (Object.values(allowed) as string[]).includes(value)) {
+    return value as T[keyof T];
+  }
+  throw new AppError(`Invalid ${field} filter: ${String(value)}`, 400);
+};
 
 export class ReportService {
-  public static async generateReport(entity: string, filters: any = {}) {
+  public static async generateReport(entity: string, filters: ReportFilters | null = {}) {
+    filters = filters ?? {};
     switch (entity) {
       case 'USERS':
         return this.getUsersReport(filters);
@@ -15,10 +41,11 @@ export class ReportService {
     }
   }
 
-  private static async getUsersReport(filters: any) {
-    const where: any = {};
-    if (filters.role) where.role = filters.role;
-    if (filters.status) where.status = filters.status;
+  private static async getUsersReport(filters: ReportFilters) {
+    const where: Prisma.UserWhereInput = {
+      role: allowedValue(Role, filters.role, 'role'),
+      status: allowedValue(UserStatus, filters.status, 'status'),
+    };
 
     const users = await prisma.user.findMany({
       where,
@@ -41,9 +68,11 @@ export class ReportService {
     }));
   }
 
-  private static async getProjectsReport(filters: any) {
-    const where: any = { isDeleted: false };
-    if (filters.status) where.status = filters.status;
+  private static async getProjectsReport(filters: ReportFilters) {
+    const where: Prisma.ProjectWhereInput = {
+      isDeleted: false,
+      status: allowedValue(ProjectStatus, filters.status, 'status'),
+    };
 
     const projects = await prisma.project.findMany({
       where,
@@ -68,10 +97,13 @@ export class ReportService {
     }));
   }
 
-  private static async getTasksReport(filters: any) {
-    const where: any = {};
-    if (filters.status) where.status = filters.status;
-    if (filters.priority) where.priority = filters.priority;
+  private static async getTasksReport(filters: ReportFilters) {
+    // Tasks of deleted projects are left out, like everywhere else in the app
+    const where: Prisma.TaskWhereInput = {
+      ...IN_ACTIVE_PROJECT,
+      status: allowedValue(Status, filters.status, 'status'),
+      priority: allowedValue(Priority, filters.priority, 'priority'),
+    };
 
     const tasks = await prisma.task.findMany({
       where,

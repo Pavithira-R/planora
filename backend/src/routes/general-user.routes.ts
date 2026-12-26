@@ -7,10 +7,10 @@ import { Role } from '@prisma/client';
 const router = express.Router();
 
 // Apply auth checking globally to general users route
-router.use(authenticateUser as any);
+router.use(authenticateUser);
 // Restrict search to ADMIN and PROJECT_MANAGER roles
-router.use(checkRole([Role.ADMIN, Role.PROJECT_MANAGER]) as any);
+router.use(checkRole([Role.ADMIN, Role.PROJECT_MANAGER]));
 
-router.get('/', getSearchableUsers as any);
+router.get('/', getSearchableUsers);
 
 export default router;

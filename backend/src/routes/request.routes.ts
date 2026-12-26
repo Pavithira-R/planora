@@ -10,11 +10,11 @@ import { Role } from '@prisma/client';
 
 const router = Router();
 
-router.use(authenticateUser as any);
-router.use(checkRole([Role.ADMIN]) as any);
+router.use(authenticateUser);
+router.use(checkRole([Role.ADMIN]));
 
-router.get('/', getRegistrationRequests as any);
-router.post('/:id/approve', approveRegistrationRequest as any);
-router.post('/:id/reject', rejectRegistrationRequest as any);
+router.get('/', getRegistrationRequests);
+router.post('/:id/approve', approveRegistrationRequest);
+router.post('/:id/reject', rejectRegistrationRequest);
 
 export default router;

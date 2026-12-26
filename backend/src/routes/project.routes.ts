@@ -8,34 +8,34 @@ import { LabelController } from '../controllers/label.controller';
 const router = Router();
 
 // Apply authenticateUser to all project routes
-router.use(authenticateUser as any);
+router.use(authenticateUser);
 
 // Project REST API routes
 // POST /projects -> PROJECT_MANAGER only
-router.post('/', checkRole([Role.PROJECT_MANAGER]) as any, ProjectController.createProject);
+router.post('/', checkRole([Role.PROJECT_MANAGER]), ProjectController.createProject);
 
 // GET /projects -> ADMIN, PROJECT_MANAGER, COLLABORATOR
-router.get('/', checkRole([Role.ADMIN, Role.PROJECT_MANAGER, Role.COLLABORATOR]) as any, ProjectController.getAllProjects);
+router.get('/', checkRole([Role.ADMIN, Role.PROJECT_MANAGER, Role.COLLABORATOR]), ProjectController.getAllProjects);
 
 // GET /projects/:id -> ADMIN, PROJECT_MANAGER, COLLABORATOR
-router.get('/:id', checkRole([Role.ADMIN, Role.PROJECT_MANAGER, Role.COLLABORATOR]) as any, ProjectController.getProjectById);
+router.get('/:id', checkRole([Role.ADMIN, Role.PROJECT_MANAGER, Role.COLLABORATOR]), ProjectController.getProjectById);
 
 // PATCH /projects/:id -> PROJECT_MANAGER only
-router.patch('/:id', checkRole([Role.PROJECT_MANAGER]) as any, ProjectController.updateProject);
+router.patch('/:id', checkRole([Role.PROJECT_MANAGER]), ProjectController.updateProject);
 
 // DELETE /projects/:id -> PROJECT_MANAGER only
-router.delete('/:id', checkRole([Role.PROJECT_MANAGER]) as any, ProjectController.deleteProject);
+router.delete('/:id', checkRole([Role.PROJECT_MANAGER]), ProjectController.deleteProject);
 
 // Project Member management endpoints -> PROJECT_MANAGER only
-router.post('/:id/members', checkRole([Role.PROJECT_MANAGER]) as any, ProjectController.addProjectMember);
-router.delete('/:id/members/:memberId', checkRole([Role.PROJECT_MANAGER]) as any, ProjectController.removeProjectMember);
+router.post('/:id/members', checkRole([Role.PROJECT_MANAGER]), ProjectController.addProjectMember);
+router.delete('/:id/members/:memberId', checkRole([Role.PROJECT_MANAGER]), ProjectController.removeProjectMember);
 
 // Get tasks belonging to project -> ADMIN, PROJECT_MANAGER, COLLABORATOR
-router.get('/:id/tasks', checkRole([Role.ADMIN, Role.PROJECT_MANAGER, Role.COLLABORATOR]) as any, ProjectController.getProjectTasks);
+router.get('/:id/tasks', checkRole([Role.ADMIN, Role.PROJECT_MANAGER, Role.COLLABORATOR]), ProjectController.getProjectTasks);
 
 // Project labels -> view: ADMIN, PROJECT_MANAGER, COLLABORATOR; create: PROJECT_MANAGER
-router.get('/:id/labels', checkRole([Role.ADMIN, Role.PROJECT_MANAGER, Role.COLLABORATOR]) as any, LabelController.getProjectLabels);
-router.post('/:id/labels', checkRole([Role.PROJECT_MANAGER]) as any, LabelController.createLabel);
+router.get('/:id/labels', checkRole([Role.ADMIN, Role.PROJECT_MANAGER, Role.COLLABORATOR]), LabelController.getProjectLabels);
+router.post('/:id/labels', checkRole([Role.PROJECT_MANAGER]), LabelController.createLabel);
 
 // Project Attachments
 import { AttachmentController } from '../controllers/attachment.controller';

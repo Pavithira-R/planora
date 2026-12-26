@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import request from 'supertest';
 import { EmailService } from '../../src/services/email.service';
 import { prismaMock } from '../helpers/prisma-mock';
@@ -23,6 +23,12 @@ const send = async (count: number, makeRequest: () => request.Test) => {
 };
 
 describe('rate limits on auth routes', () => {
+  // The first load of the app compiles every module and can take several seconds on a slow machine.
+  // Do it once here, with a generous time limit, so the tests themselves stay well under theirs.
+  beforeAll(async () => {
+    await freshApp();
+  }, 60_000);
+
   beforeEach(() => {
     vi.spyOn(EmailService, 'sendForgotPasswordEmail').mockResolvedValue(undefined as never);
   });

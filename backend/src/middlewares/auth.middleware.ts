@@ -1,19 +1,11 @@
 import { Request, Response, NextFunction } from 'express';
-import { verifyToken } from '../utils/jwt';
+import { verifyToken, type TokenPayload } from '../utils/jwt';
 import { prisma } from '../config/database';
 import { AppError } from '../utils/AppError';
 
-import { Role } from '@prisma/client';
-
-// Define custom request type extending Express request with user information
-export interface AuthenticatedRequest extends Request {
-  user?: {
-    id: number;
-    email: string;
-    role: Role;
-    mustChangePassword?: boolean;
-  };
-}
+// Express requests carry the logged-in user (see src/types/express.d.ts).
+// This name is kept so handlers can say they expect an authenticated request.
+export type AuthenticatedRequest = Request;
 
 /**
  * Middleware to authenticate user requests using JWT
@@ -30,11 +22,11 @@ export const authenticateUser = async (
     }
 
     const token = authHeader.split(' ')[1];
-    let decoded: any;
+    let decoded: TokenPayload;
 
     try {
       decoded = verifyToken(token);
-    } catch (err) {
+    } catch {
       throw new AppError('Invalid or expired authentication token', 401);
     }
 

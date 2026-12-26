@@ -8,8 +8,8 @@ import { escapeHtml } from '../utils/escapeHtml';
 import bcrypt from 'bcryptjs';
 import { Role, UserStatus } from '@prisma/client';
 
-const mapRoleIdToEnum = (roleId: any): Role => {
-  const rid = parseInt(roleId);
+const mapRoleIdToEnum = (roleId: unknown): Role => {
+  const rid = parseInt(String(roleId));
   if (rid === 1) return Role.ADMIN;
   if (rid === 2) return Role.PROJECT_MANAGER;
   return Role.COLLABORATOR;

@@ -65,8 +65,8 @@ ${options.text}
       console.log(`[SMTP SUCCESS] Email sent to ${options.to}: ${info.messageId}`);
       await SystemLogger.log('EMAIL_SENT', `Email sent successfully to ${options.to} (${options.subject})`);
       return info;
-    } catch (error: any) {
-      console.error('[SMTP ERROR] Failed to send email via Google SMTP:', error.message || error);
+    } catch (error) {
+      console.error('[SMTP ERROR] Failed to send email via Google SMTP:', error instanceof Error ? error.message : error);
       console.log(`
 ===========================================================================
 [SMTP FAILURE FALLBACK LOG] ✉️
@@ -76,7 +76,7 @@ Subject: ${options.subject}
 ${options.text}
 ===========================================================================
       `);
-      await SystemLogger.log('EMAIL_FAILED', `Failed to send email to ${options.to}: ${error.message}`);
+      await SystemLogger.log('EMAIL_FAILED', `Failed to send email to ${options.to}: ${error instanceof Error ? error.message : String(error)}`);
       throw error;
     }
   }

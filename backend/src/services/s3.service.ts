@@ -25,7 +25,7 @@ export class S3Service {
 
     try {
       await s3Client.send(command);
-    } catch (error: any) {
+    } catch (error) {
       console.error('S3 Upload Error:', error);
       throw new AppError('Failed to upload file to S3', 500);
     }
@@ -48,7 +48,7 @@ export class S3Service {
 
     try {
       await s3Client.send(command);
-    } catch (error: any) {
+    } catch (error) {
       console.error('S3 Delete Error:', error);
       throw new AppError('Failed to delete file from S3', 500);
     }
@@ -75,7 +75,7 @@ export class S3Service {
     try {
       const url = await getSignedUrl(s3Client, command, { expiresIn });
       return url;
-    } catch (error: any) {
+    } catch (error) {
       console.error('S3 Pre-signed URL Error:', error);
       throw new AppError('Failed to generate download URL', 500);
     }

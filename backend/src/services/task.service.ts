@@ -1,6 +1,6 @@
 import { prisma } from '../config/database';
 import { AppError } from '../utils/AppError';
-import { ActivityType, Role } from '@prisma/client';
+import { ActivityType, Priority, Role, Status } from '@prisma/client';
 import { SocketService } from './socket.service';
 import { StorageService } from './storage.service';
 import { IN_ACTIVE_PROJECT } from '../utils/activeProject';
@@ -197,7 +197,7 @@ export class TaskService {
         description,
         projectId,
         creatorId,
-        priority: (priority as any) || 'MEDIUM',
+        priority: (priority as Priority) || Priority.MEDIUM,
         status: 'BACKLOG',
         dueDate: dueDate ? new Date(dueDate) : undefined,
       },
@@ -455,7 +455,7 @@ export class TaskService {
       data: {
         title: title?.trim(),
         description,
-        priority: priority as any,
+        priority: priority as Priority | undefined,
         dueDate: dueDate ? new Date(dueDate) : undefined,
       },
     });
@@ -657,7 +657,7 @@ export class TaskService {
     // 4. Update status
     const updatedTask = await prisma.task.update({
       where: { id: taskId },
-      data: { status: status as any },
+      data: { status: status as Status },
     });
 
     // 5. Log activity
@@ -741,7 +741,7 @@ export class TaskService {
     // 5. Update priority
     const updatedTask = await prisma.task.update({
       where: { id: taskId },
-      data: { priority: priority as any },
+      data: { priority: priority as Priority },
     });
 
     // 6. Log activity
@@ -771,8 +771,8 @@ export class TaskService {
 
     const tasks = await prisma.task.findMany({
       where: {
-        ...(status && { status: status as any }),
-        ...(priority && { priority: priority as any }),
+        ...(status && { status: status as Status }),
+        ...(priority && { priority: priority as Priority }),
         ...(projectId && { projectId }),
         ...(labelId && { labels: { some: { labelId } } }),
         // Leave out tasks of deleted projects; if not Admin, filter by user projects membership

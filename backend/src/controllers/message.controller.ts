@@ -7,10 +7,10 @@ const prisma = new PrismaClient();
 export const getProjectMessages = async (req: Request, res: Response): Promise<void> => {
   try {
     const { projectId } = req.params;
-    const userId = (req as any).user.id; // Provided by authMiddleware
+    const userId = req.user!.id; // Provided by authMiddleware
 
     // Verify user is part of the project (or admin)
-    const userRole = (req as any).user.role;
+    const userRole = req.user!.role;
     
     if (userRole !== 'ADMIN') {
       const isMember = await prisma.projectMember.findFirst({

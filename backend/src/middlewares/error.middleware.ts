@@ -6,7 +6,7 @@ export const errorHandler = (
   err: Error | AppError,
   req: Request,
   res: Response,
-  next: NextFunction
+  _next: NextFunction // unused, but Express only treats 4-argument handlers as error handlers
 ): void => {
   let statusCode = 500;
   let message = 'Internal Server Error';

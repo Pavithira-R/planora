@@ -1,3 +1,4 @@
+import type { Request } from 'express';
 import multer from 'multer';
 import { AppError } from '../utils/AppError';
 
@@ -21,7 +22,7 @@ const allowedMimeTypes = [
   'text/plain' // .txt
 ];
 
-const fileFilter = (req: any, file: Express.Multer.File, cb: multer.FileFilterCallback) => {
+const fileFilter = (_req: Request, file: Express.Multer.File, cb: multer.FileFilterCallback) => {
   if (allowedMimeTypes.includes(file.mimetype)) {
     cb(null, true);
   } else {

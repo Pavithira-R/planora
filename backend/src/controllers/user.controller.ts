@@ -1,9 +1,8 @@
 import { Request, Response, NextFunction } from 'express';
 import { prisma } from '../config/database';
-import bcrypt from 'bcryptjs';
 
 import { SystemLogger } from '../utils/logger';
-import { Role, UserStatus } from '@prisma/client';
+import { Prisma, Role, UserStatus } from '@prisma/client';
 import { SocketService } from '../services/socket.service';
 import { UserService } from '../services/user.service';
 import { createUserSchema } from '../validators/user.validator';
@@ -12,8 +11,8 @@ import { EmailService } from '../services/email.service';
 import { getActivationEmailTemplate } from '../templates/emails/activation.template';
 import { getDeactivationEmailTemplate } from '../templates/emails/deactivation.template';
 
-const mapRoleIdToEnum = (roleId: any): Role => {
-  const rid = parseInt(roleId);
+const mapRoleIdToEnum = (roleId: unknown): Role => {
+  const rid = parseInt(String(roleId));
   if (rid === 1) return Role.ADMIN;
   if (rid === 2) return Role.PROJECT_MANAGER;
   return Role.COLLABORATOR;
@@ -157,7 +156,7 @@ export const getUsersList = async (req: Request, res: Response): Promise<void> =
   try {
     const { search, isActive } = req.query;
 
-    const where: any = {};
+    const where: Prisma.UserWhereInput = {};
 
     if (search) {
       where.OR = [

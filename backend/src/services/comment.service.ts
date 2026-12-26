@@ -108,7 +108,7 @@ export class CommentService {
   }
 
   // ─── UPDATE COMMENT ──────────────────────────────────
-  public static async updateComment(commentId: number, content: string, userId: number, userRole: Role) {
+  public static async updateComment(commentId: number, content: string, userId: number) {
     const comment = await prisma.comment.findUnique({ where: { id: commentId } });
     if (!comment) {
       throw new AppError('Comment not found', 404);
