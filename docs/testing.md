@@ -102,9 +102,10 @@ Test files mirror the source folders and end in `.test.ts` (backend) or `.test.j
 | Seed | Demo accounts only outside production; a production admin from settings; existing accounts are never changed |
 | Access requests | Approving creates a user who must change a temporary password that meets the password rules; role mapping; requests can only be handled once; duplicate emails; rejection email |
 | Roles | Each role can only reach the routes and actions it is allowed to |
-| Projects | Creating, updating, soft-deleting; admins see every project, everyone else only the projects they own or belong to; only the owner can manage the project and its members; the owner cannot be removed; task counts, overdue tasks and completion percentage |
+| Projects | Creating, updating, soft-deleting; admins see every project, everyone else only the projects they own or belong to; only the owner can manage the project and its members; the owner cannot be removed; task counts, overdue tasks and completion percentage; removed members and deleted projects are taken out of the live chat room |
 | Tasks | Title, priority and due date checks; assignees outside the project are added to it; who can view, edit, delete and change priority; filters; attachment files are removed when a task is deleted; who gets notified; tasks of deleted projects are left out of lists and cannot be opened or changed |
-| Deleted projects | Comments, checklists, labels and attachments cannot be read or added for tasks of a deleted project, or for the deleted project itself |
+| Deleted projects | Comments, checklists, labels and attachments cannot be read or added for tasks of a deleted project, or for the deleted project itself; existing comments cannot be edited or deleted, and existing attachments cannot be downloaded, renamed or deleted |
+| Project chat | Only admins, the owner and members can read or join a project's chat; deleted projects have no chat; messages must not be empty or longer than 2,000 characters; a refused message sends a chat error to the sender only; the chat uses the shared database client |
 | Comments | Only authors and project owners can delete comments |
 | Task status | Admins are read-only; only assigned collaborators can change task status; the right people are notified of status changes |
 | Checklists (subtasks) | Who can view and edit; title validation; ordering; completion time; activity log entries |
@@ -120,6 +121,8 @@ Test files mirror the source folders and end in `.test.ts` (backend) or `.test.j
 |---|---|
 | Admin Users page | Access Requests tab: pending count, approve with a role, reject after confirmation; user search runs on submit only |
 | Register page | Name and email checks before sending; trimmed values sent; confirmation and server error messages; link back to sign in |
+| Messages page | Chat errors from the server are shown as a toast; message length is limited to 2,000 characters |
+| Report Generator page | The task status filter offers every status, including Backlog, and sends the chosen one |
 | Settings page | Text fields keep focus while typing; the show-password toggle stays on while typing |
 | `ToastProvider` | Shows toasts; gives components the same toast object every time; clear error outside the provider |
 | `SubtaskChecklist` | Adding, ticking, deleting items; undoing a tick when saving fails; read-only mode for users who cannot edit |
