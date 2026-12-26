@@ -6,10 +6,10 @@ import { Role } from '@prisma/client';
 
 const router = Router();
 
-router.use(authenticateUser as any);
-router.use(checkRole([Role.ADMIN]) as any);
+router.use(authenticateUser);
+router.use(checkRole([Role.ADMIN]));
 
-router.get('/', getSystemLogs as any);
-router.get('/stats', getAdminStats as any);
+router.get('/', getSystemLogs);
+router.get('/stats', getAdminStats);
 
 export default router;

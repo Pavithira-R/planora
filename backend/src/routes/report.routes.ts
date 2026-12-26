@@ -7,6 +7,6 @@ import { Role } from '@prisma/client';
 const router = Router();
 
 // Only ADMIN can generate dynamic reports
-router.post('/generate', authenticateUser as any, checkRole([Role.ADMIN]) as any, ReportController.generateReport);
+router.post('/generate', authenticateUser, checkRole([Role.ADMIN]), ReportController.generateReport);
 
 export default router;

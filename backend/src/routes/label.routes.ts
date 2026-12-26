@@ -6,10 +6,10 @@ import { Role } from '@prisma/client';
 
 const router = Router();
 
-router.use(authenticateUser as any);
-router.use(checkRole([Role.PROJECT_MANAGER]) as any);
+router.use(authenticateUser);
+router.use(checkRole([Role.PROJECT_MANAGER]));
 
-router.patch('/:id', LabelController.updateLabel as any);
-router.delete('/:id', LabelController.deleteLabel as any);
+router.patch('/:id', LabelController.updateLabel);
+router.delete('/:id', LabelController.deleteLabel);
 
 export default router;

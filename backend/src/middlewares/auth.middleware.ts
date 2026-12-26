@@ -5,15 +5,9 @@ import { AppError } from '../utils/AppError';
 
 import { Role } from '@prisma/client';
 
-// Define custom request type extending Express request with user information
-export interface AuthenticatedRequest extends Request {
-  user?: {
-    id: number;
-    email: string;
-    role: Role;
-    mustChangePassword?: boolean;
-  };
-}
+// Express requests carry the logged-in user (see src/types/express.d.ts).
+// This name is kept so handlers can say they expect an authenticated request.
+export type AuthenticatedRequest = Request;
 
 /**
  * Middleware to authenticate user requests using JWT

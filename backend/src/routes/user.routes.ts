@@ -15,28 +15,28 @@ import { Role } from '@prisma/client';
 const router = express.Router();
 
 // Apply auth + role checking globally to all admin user routes
-router.use(authenticateUser as any);
-router.use(checkRole([Role.ADMIN]) as any);
+router.use(authenticateUser);
+router.use(checkRole([Role.ADMIN]));
 
 // Route: GET /api/admin/users
-router.get('/', getUsersList as any);
+router.get('/', getUsersList);
 
 // Route: POST /api/admin/users
-router.post('/', createUserByAdmin as any);
+router.post('/', createUserByAdmin);
 
 // Route: GET /api/admin/users/:id
-router.get('/:id', getUserById as any);
+router.get('/:id', getUserById);
 
 // Route: PATCH /api/admin/users/:id/deactivate
-router.patch('/:id/deactivate', deactivateUser as any);
+router.patch('/:id/deactivate', deactivateUser);
 
 // Route: PATCH /api/admin/users/:id/activate
-router.patch('/:id/activate', activateUser as any);
+router.patch('/:id/activate', activateUser);
 
 // Route: DELETE /api/admin/users/:id
-router.delete('/:id', deleteUser as any);
+router.delete('/:id', deleteUser);
 
 // Route: PATCH /api/admin/users/:id/role
-router.patch('/:id/role', updateUserRole as any);
+router.patch('/:id/role', updateUserRole);
 
 export default router;
