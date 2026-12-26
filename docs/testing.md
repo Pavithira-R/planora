@@ -28,6 +28,7 @@ No database, `.env` file or running server is needed. The tests use a fake datab
 |---|---|---|
 | `npm test` | backend, frontend | Runs all tests once |
 | `npm run test:watch` | backend, frontend | Re-runs tests when files change |
+| `npm run lint` | backend, frontend | Checks the code with ESLint |
 | `npm run test:coverage` | backend | Runs tests and shows which lines of `src/` were tested; also writes an HTML report to `backend/coverage/` |
 
 To run a single file or the tests whose name matches some text:
@@ -95,6 +96,7 @@ Test files mirror the source folders and end in `.test.ts` (backend) or `.test.j
 | Authentication | Missing, malformed, forged, expired and refresh tokens are rejected; refresh and access tokens cannot be swapped, even with the same secret; deleted and deactivated users are blocked |
 | Login and passwords | Login with correct and wrong details; password rules; change password; reset code storage, expiry and one-time use; first-login password change; session refresh |
 | Password reset safety | The reset code is only sent by email, never in the reply or the log; the reply is the same for unknown emails; codes and temporary passwords come from a secure random generator |
+| Reports | Unknown report types and filter values are refused before querying; tasks of deleted projects are left out |
 | Rate limits | Login, reset-code guesses (per address and per email), reset-code requests and sign-ups are limited; successful logins are not counted |
 | Emails | Names and emails typed by users are shown as text, not HTML, in every email |
 | Seed | Demo accounts only outside production; a production admin from settings; existing accounts are never changed |
@@ -174,10 +176,10 @@ For frontend components that use the API, login or toast messages, mock those mo
 The **Build and Test** workflow ([.github/workflows/ci.yml](../.github/workflows/ci.yml)) runs on every pull request and every push to `main`. For both the backend and the frontend it:
 
 1. installs dependencies with `npm ci`
-2. checks the code style with ESLint (`npm run lint`, frontend only)
+2. checks the code with ESLint (`npm run lint`)
 3. builds the app
 4. runs `npm test`
 
-Run `npm run lint` in `frontend/` before pushing; the check fails on any lint error.
+Run `npm run lint` in `backend/` and `frontend/` before pushing; the check fails on any lint error. The backend uses the recommended JavaScript and TypeScript rules ([eslint.config.mjs](../backend/eslint.config.mjs)); names starting with `_` may stay unused.
 
 A pull request should only be merged when both jobs pass.
