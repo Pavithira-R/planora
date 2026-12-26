@@ -74,7 +74,7 @@ export class TaskController {
         dueDate,
         creatorId: req.user!.id,
         creatorRole: req.user!.role,
-        assigneeIds: assigneeIds ? assigneeIds.map((id: any) => parseInt(id)) : undefined,
+        assigneeIds: assigneeIds ? assigneeIds.map((id: unknown) => parseInt(String(id))) : undefined,
       });
 
       // Audit Log: Task Created
@@ -137,7 +137,7 @@ export class TaskController {
         dueDate,
         userId: req.user!.id,
         userRole: req.user!.role,
-        assigneeIds: assigneeIds ? assigneeIds.map((id: any) => parseInt(id)) : undefined,
+        assigneeIds: assigneeIds ? assigneeIds.map((id: unknown) => parseInt(String(id))) : undefined,
       });
 
       // Audit Log: Priority Changed

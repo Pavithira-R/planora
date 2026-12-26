@@ -113,7 +113,7 @@ export class SocketService {
     return this.io;
   }
 
-  public static emitToUser(userId: number, event: string, data: any): void {
+  public static emitToUser(userId: number, event: string, data: unknown): void {
     const socketIds = this.userSockets.get(userId);
     if (socketIds && this.io) {
       for (const socketId of socketIds) {
@@ -122,17 +122,17 @@ export class SocketService {
     }
   }
 
-  public static emitToUsers(userIds: number[], event: string, data: any): void {
+  public static emitToUsers(userIds: number[], event: string, data: unknown): void {
     userIds.forEach(userId => this.emitToUser(userId, event, data));
   }
 
-  public static broadcast(event: string, data: any): void {
+  public static broadcast(event: string, data: unknown): void {
     if (this.io) {
       this.io.emit(event, data);
     }
   }
 
-  public static broadcastToProject(projectId: number | string, event: string, data: any): void {
+  public static broadcastToProject(projectId: number | string, event: string, data: unknown): void {
     if (this.io) {
       this.io.to(`project_${projectId}`).emit(event, data);
     }

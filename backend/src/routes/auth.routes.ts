@@ -1,4 +1,4 @@
-import { Router } from 'express';
+import { Router, type Request, type Response } from 'express';
 import { AuthController } from '../controllers/auth.controller';
 import { authenticateUser } from '../middlewares/auth.middleware';
 import {
@@ -24,7 +24,7 @@ router.get('/me', authenticateUser, AuthController.getMe);
 router.put('/profile', authenticateUser, AuthController.updateProfile);
 router.put('/change-password', authenticateUser, AuthController.changePassword);
 router.post('/first-login-reset', authenticateUser, AuthController.firstLoginReset);
-router.get('/test', authenticateUser, (req: any, res: any) => {
+router.get('/test', authenticateUser, (req: Request, res: Response) => {
   res.status(200).json({
     success: true,
     message: 'Authentication test route successful',

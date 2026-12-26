@@ -7,8 +7,8 @@ import { AppError } from '../utils/AppError';
 import { SocketService } from './socket.service';
 
 export class UserService {
-  private static mapRoleIdToEnum(roleId: any): Role {
-    const rid = parseInt(roleId);
+  private static mapRoleIdToEnum(roleId: unknown): Role {
+    const rid = parseInt(String(roleId));
     if (rid === 1) return Role.ADMIN;
     if (rid === 2) return Role.PROJECT_MANAGER;
     return Role.COLLABORATOR;

@@ -1,5 +1,5 @@
 import { Request, Response, NextFunction } from 'express';
-import { verifyToken } from '../utils/jwt';
+import { verifyToken, type TokenPayload } from '../utils/jwt';
 import { prisma } from '../config/database';
 import { AppError } from '../utils/AppError';
 
@@ -22,7 +22,7 @@ export const authenticateUser = async (
     }
 
     const token = authHeader.split(' ')[1];
-    let decoded: any;
+    let decoded: TokenPayload;
 
     try {
       decoded = verifyToken(token);

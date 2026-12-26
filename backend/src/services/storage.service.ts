@@ -43,7 +43,7 @@ export class StorageService {
     try {
       await fs.promises.mkdir(path.dirname(filePath), { recursive: true });
       await fs.promises.writeFile(filePath, fileBuffer);
-    } catch (error: any) {
+    } catch (error) {
       console.error('Local Upload Error:', error);
       throw new AppError('Failed to save uploaded file', 500);
     }
@@ -57,9 +57,9 @@ export class StorageService {
     const filePath = this.resolveLocalPath(storageKey);
     try {
       await fs.promises.unlink(filePath);
-    } catch (error: any) {
+    } catch (error) {
       // A file that is already gone should not block deleting its record
-      if (error.code !== 'ENOENT') {
+      if ((error as NodeJS.ErrnoException).code !== 'ENOENT') {
         console.error('Local Delete Error:', error);
         throw new AppError('Failed to delete file', 500);
       }

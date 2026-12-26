@@ -1,4 +1,5 @@
 import jwt, { type JwtPayload } from 'jsonwebtoken';
+import type { Role } from '@prisma/client';
 import { config } from '../config/env';
 
 /**
@@ -8,15 +9,23 @@ import { config } from '../config/env';
  */
 type TokenType = 'access' | 'refresh';
 
+/** What the app puts into its tokens (refresh tokens only carry userId) */
+export interface TokenPayload extends JwtPayload {
+  userId?: number;
+  email?: string;
+  role?: Role;
+  type?: TokenType;
+}
+
 const sign = (payload: object, secret: string, type: TokenType, expiresIn: jwt.SignOptions['expiresIn']) =>
   jwt.sign({ ...payload, type }, secret, { expiresIn });
 
-const verify = (token: string, secret: string, type: TokenType): JwtPayload => {
+const verify = (token: string, secret: string, type: TokenType): TokenPayload => {
   const decoded = jwt.verify(token, secret);
   if (typeof decoded !== 'object' || decoded.type !== type) {
     throw new jwt.JsonWebTokenError(`Expected a ${type} token`);
   }
-  return decoded;
+  return decoded as TokenPayload;
 };
 
 /**
@@ -34,9 +43,9 @@ export const generateRefreshToken = (payload: object): string =>
 /**
  * Verifies an access token and returns the decoded payload. Throws for refresh tokens.
  */
-export const verifyToken = (token: string): any => verify(token, config.JWT_SECRET, 'access');
+export const verifyToken = (token: string): TokenPayload => verify(token, config.JWT_SECRET, 'access');
 
 /**
  * Verifies a refresh token and returns the decoded payload. Throws for access tokens.
  */
-export const verifyRefreshToken = (token: string): any => verify(token, config.JWT_REFRESH_SECRET, 'refresh');
+export const verifyRefreshToken = (token: string): TokenPayload => verify(token, config.JWT_REFRESH_SECRET, 'refresh');
