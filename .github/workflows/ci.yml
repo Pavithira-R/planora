@@ -78,9 +78,13 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      # Builds the same images that docker compose uses, without starting them
+      # Builds the images that docker compose and Render use, without starting them
       - name: Build backend image
         run: docker build -t planora-backend:ci backend
 
       - name: Build frontend image
         run: docker build -t planora-frontend:ci frontend
+
+      # The single image used on Render
+      - name: Build Render image
+        run: docker build -f deploy/render/Dockerfile -t planora-render:ci .
