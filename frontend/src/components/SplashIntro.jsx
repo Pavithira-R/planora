@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { APP_NAME } from '../config/brand';
 
 export default function SplashIntro({ onComplete }) {
   const [stage, setStage] = useState('hidden'); // hidden -> fade-in -> logo-pop -> fade-out
@@ -48,7 +49,7 @@ export default function SplashIntro({ onComplete }) {
             <div className="w-6 h-6 rounded bg-brand-500 shadow-lg" />
           </div>
           <span className="text-5xl font-black text-white tracking-widest uppercase drop-shadow-md">
-            TaskFlow
+            {APP_NAME}
           </span>
         </div>
         <div className="h-1 w-24 bg-white/30 rounded-full overflow-hidden mt-6">

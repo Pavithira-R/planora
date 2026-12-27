@@ -8,6 +8,7 @@ import api from '../services/api';
 import { useToast } from '../hooks/useToast';
 import { subscribeToNotifications, getSocket } from '../services/socket';
 import projectService from '../services/projectService';
+import { APP_NAME } from '../config/brand';
 
 const NAV_ITEMS = [
   {
@@ -274,7 +275,7 @@ export default function DashboardLayout({ children }) {
             </svg>
           </div>
           <div>
-            <span className="text-lg font-black text-white tracking-tight leading-none">TaskFlow</span>
+            <span className="text-lg font-black text-white tracking-tight leading-none">{APP_NAME}</span>
             <p className="text-[10px] text-white/50 font-medium uppercase tracking-widest mt-0.5">Workspace</p>
           </div>
         </div>

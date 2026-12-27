@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import PasswordPolicy from '../components/PasswordPolicy';
 import { useAuth } from '../hooks/useAuth';
+import { APP_NAME } from '../config/brand';
 
 export default function ForceResetPassword() {
   const [temporaryPassword, setTemporaryPassword] = useState('');
@@ -88,7 +89,7 @@ export default function ForceResetPassword() {
         {/* Background image fills the entire panel */}
         <img
           src="/Logincard.png"
-          alt="TaskFlow Dashboard Preview"
+          alt={`${APP_NAME} dashboard preview`}
           className="absolute inset-0 w-full h-full object-cover object-center"
         />
 
@@ -103,7 +104,7 @@ export default function ForceResetPassword() {
             <rect x="0"  y="16" width="12" height="12" rx="3" className="fill-brand-500" opacity="0.5"/>
             <rect x="16" y="16" width="12" height="12" rx="3" className="fill-brand-600" opacity="0.9"/>
           </svg>
-          <span className="text-white font-bold text-[15px] tracking-wide drop-shadow-md">TaskFlow Workspace</span>
+          <span className="text-white font-bold text-[15px] tracking-wide drop-shadow-md">{APP_NAME} Workspace</span>
         </div>
       </div>
 
@@ -118,7 +119,7 @@ export default function ForceResetPassword() {
               <rect x="0"  y="16" width="12" height="12" rx="3" className="fill-brand-500" opacity="0.5"/>
               <rect x="16" y="16" width="12" height="12" rx="3" className="fill-brand-600" opacity="0.9"/>
             </svg>
-            <span className="text-[15px] font-semibold text-gray-900 tracking-tight">TaskFlow</span>
+            <span className="text-[15px] font-semibold text-gray-900 tracking-tight">{APP_NAME}</span>
           </div>
 
           <div className="flex items-start gap-2.5 px-3.5 py-3 bg-amber-50 border border-amber-200 rounded-xl text-[13px] text-amber-800 font-medium mb-6 leading-snug">

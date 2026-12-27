@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
 import { useTheme } from '../hooks/useTheme';
+import BrandLogo from '../components/BrandLogo';
+import { APP_NAME } from '../config/brand';
 
 export default function Login() {
   const [email, setEmail] = useState('');
@@ -50,7 +52,7 @@ export default function Login() {
           {/* Background image fills the entire panel */}
           <img
             src="/Logincard.png"
-            alt="TaskFlow Dashboard Preview"
+            alt={`${APP_NAME} dashboard preview`}
             className="absolute inset-0 w-full h-full object-cover object-center"
           />
 
@@ -59,7 +61,7 @@ export default function Login() {
 
           {/* Top Label */}
           <div className="absolute top-6 left-6 z-10">
-            <span className="text-white font-bold text-base tracking-wide drop-shadow-md">TaskFlow Workspace</span>
+            <span className="text-white font-bold text-base tracking-wide drop-shadow-md">{APP_NAME} Workspace</span>
           </div>
 
 
@@ -83,15 +85,7 @@ export default function Login() {
           {/* ── Header Area (Logo & Theme Toggle) ── */}
           <div className="flex justify-between items-center mb-10 relative z-10">
             {/* Logo */}
-            <div className="flex items-center gap-3">
-              <div className="grid grid-cols-2 gap-[3px]">
-                <div className="w-4 h-4 rounded-sm bg-brand-600" />
-                <div className="w-4 h-4 rounded-sm bg-brand-500" />
-                <div className="w-4 h-4 rounded-sm bg-brand-500" />
-                <div className="w-4 h-4 rounded-sm bg-brand-800" />
-              </div>
-              <span className="text-xl font-black text-brand-800 dark:text-brand-50 tracking-widest uppercase">TaskFlow</span>
-            </div>
+            <BrandLogo />
 
             {/* Dark Mode Toggle */}
             <button
@@ -114,7 +108,7 @@ export default function Login() {
           {/* ── Heading ── */}
           <div className="mb-8">
             <h1 className="text-4xl font-black text-gray-900 dark:text-white mb-2 tracking-tight">Welcome!</h1>
-            <p className="text-gray-400 font-medium text-sm">Welcome to TaskFlow Workspace</p>
+            <p className="text-gray-400 font-medium text-sm">Welcome to {APP_NAME} Workspace</p>
           </div>
 
           {/* ── Error / Success ── */}

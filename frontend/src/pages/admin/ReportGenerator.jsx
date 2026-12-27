@@ -3,6 +3,7 @@ import DashboardLayout from '../../components/DashboardLayout';
 import api from '../../services/api';
 import { jsPDF } from 'jspdf';
 import autoTable from 'jspdf-autotable';
+import { APP_NAME } from '../../config/brand';
 
 const ENTITIES = {
   USERS: {
@@ -110,7 +111,7 @@ export default function ReportGenerator() {
     // Add Report Header
     doc.setFontSize(20);
     doc.setTextColor(37, 99, 235); // Blue
-    doc.text(`TaskFlow System Report: ${ENTITIES[entity].label}`, 14, 22);
+    doc.text(`${APP_NAME} System Report: ${ENTITIES[entity].label}`, 14, 22);
     
     doc.setFontSize(10);
     doc.setTextColor(100);
@@ -152,7 +153,7 @@ export default function ReportGenerator() {
       styles: { fontSize: 9, cellPadding: 4 }
     });
 
-    doc.save(`TaskFlow_${entity}_Report_${new Date().getTime()}.pdf`);
+    doc.save(`${APP_NAME}_${entity}_Report_${new Date().getTime()}.pdf`);
   };
 
   return (
