@@ -1,0 +1,40 @@
+# Render Blueprint: creates Planora's web service and database on Render's free plan.
+# See docs/deploy-render.md.
+
+databases:
+  - name: planora-db
+    plan: free
+    region: singapore
+    databaseName: planora
+    user: planora
+    # No outside connections: only services in the same Render account and region
+    ipAllowList: []
+
+services:
+  - type: web
+    name: planora
+    runtime: docker
+    plan: free
+    region: singapore
+    branch: main
+    dockerfilePath: ./deploy/render/Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: planora-db
+          property: connectionString
+      # Render makes up these two secrets once and keeps them
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_REFRESH_SECRET
+        generateValue: true
+      # Requests arrive through Render's proxy, which adds X-Forwarded-For
+      - key: TRUST_PROXY
+        value: "1"
+      # The first admin: Render asks for these when the Blueprint is created
+      - key: SEED_ADMIN_EMAIL
+        sync: false
+      - key: SEED_ADMIN_PASSWORD
+        sync: false
