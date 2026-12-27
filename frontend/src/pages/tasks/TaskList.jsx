@@ -28,7 +28,7 @@ const getPriorityIcon = (priority) => {
   switch(priority) {
     case 'HIGH': return <svg className="w-4 h-4 text-red-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 10l7-7m0 0l7 7m-7-7v18" /></svg>;
     case 'MEDIUM': return <svg className="w-4 h-4 text-orange-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" /></svg>;
-    case 'LOW': return <svg className="w-4 h-4 text-[#2AA7B3]" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" /></svg>;
+    case 'LOW': return <svg className="w-4 h-4 text-brand-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" /></svg>;
     default: return null;
   }
 };
@@ -72,7 +72,7 @@ export default function TaskList() {
           {(user?.role !== 'COLLABORATOR' && user?.role !== 'ADMIN') && (
             <button
               onClick={() => navigate('/tasks/create')}
-              className="flex items-center gap-2 px-4 py-2 bg-[#118B95] text-white font-semibold text-sm rounded-lg shadow-sm hover:bg-[#0D5A60] transition-colors cursor-pointer"
+              className="flex items-center gap-2 px-4 py-2 bg-brand-600 text-white font-semibold text-sm rounded-lg shadow-sm hover:bg-brand-800 transition-colors cursor-pointer"
             >
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M12 4v16m8-8H4" />
@@ -93,14 +93,14 @@ export default function TaskList() {
               placeholder="Filter tasks..."
               value={searchQuery}
               onChange={(e) => { setSearchQuery(e.target.value); setCurrentPage(1); }}
-              className="w-full pl-9 pr-4 py-2 text-sm border border-gray-200 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-800 text-gray-900 dark:text-white focus:outline-none focus:border-[#118B95] focus:ring-1 focus:ring-[#118B95] transition-all shadow-sm"
+              className="w-full pl-9 pr-4 py-2 text-sm border border-gray-200 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-800 text-gray-900 dark:text-white focus:outline-none focus:border-brand-600 focus:ring-1 focus:ring-brand-600 transition-all shadow-sm"
             />
           </div>
           <div className="flex gap-2">
             <select
               value={statusFilter}
               onChange={(e) => { setStatusFilter(e.target.value); setCurrentPage(1); }}
-              className="px-3 py-2 text-sm font-medium border border-gray-200 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-800 text-gray-700 dark:text-slate-300 focus:outline-none focus:border-[#118B95] shadow-sm cursor-pointer"
+              className="px-3 py-2 text-sm font-medium border border-gray-200 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-800 text-gray-700 dark:text-slate-300 focus:outline-none focus:border-brand-600 shadow-sm cursor-pointer"
             >
               <option value="ALL">Status</option>
               <option value="BACKLOG">Backlog</option>
@@ -113,7 +113,7 @@ export default function TaskList() {
             <select
               value={priorityFilter}
               onChange={(e) => { setPriorityFilter(e.target.value); setCurrentPage(1); }}
-              className="px-3 py-2 text-sm font-medium border border-gray-200 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-800 text-gray-700 dark:text-slate-300 focus:outline-none focus:border-[#118B95] shadow-sm cursor-pointer"
+              className="px-3 py-2 text-sm font-medium border border-gray-200 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-800 text-gray-700 dark:text-slate-300 focus:outline-none focus:border-brand-600 shadow-sm cursor-pointer"
             >
               <option value="ALL">Priority</option>
               <option value="HIGH">High</option>
@@ -124,7 +124,7 @@ export default function TaskList() {
               <select
                 value={labelFilter}
                 onChange={(e) => { setLabelFilter(e.target.value); setCurrentPage(1); }}
-                className="px-3 py-2 text-sm font-medium border border-gray-200 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-800 text-gray-700 dark:text-slate-300 focus:outline-none focus:border-[#118B95] shadow-sm cursor-pointer"
+                className="px-3 py-2 text-sm font-medium border border-gray-200 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-800 text-gray-700 dark:text-slate-300 focus:outline-none focus:border-brand-600 shadow-sm cursor-pointer"
               >
                 <option value="ALL">Label</option>
                 {availableLabels.map((label) => (
@@ -165,7 +165,7 @@ export default function TaskList() {
                     return (
                       <tr key={task.id} className="hover:bg-gray-50/50 dark:hover:bg-slate-700/50 transition-colors group cursor-pointer" onClick={() => navigate(`/tasks/${task.id}`)}>
                         <td className="px-6 py-4">
-                          <p className="text-sm font-semibold text-gray-900 dark:text-white group-hover:text-[#118B95] dark:group-hover:text-[#2AA7B3] transition-colors">{task.title}</p>
+                          <p className="text-sm font-semibold text-gray-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-brand-500 transition-colors">{task.title}</p>
                           {task.description && (
                             <p className="text-xs text-gray-500 dark:text-slate-400 mt-1 truncate max-w-md">{task.description}</p>
                           )}
@@ -181,7 +181,7 @@ export default function TaskList() {
                           <div className="flex -space-x-2">
                             {task.assignees?.length > 0 ? (
                               task.assignees.slice(0,3).map((a) => (
-                                <div key={a.id} className="w-7 h-7 rounded-full bg-[#BEE3E6] border-2 border-white flex items-center justify-center text-[10px] font-bold text-[#0D5A60]" title={a.user?.name}>
+                                <div key={a.id} className="w-7 h-7 rounded-full bg-brand-100 border-2 border-white flex items-center justify-center text-[10px] font-bold text-brand-800" title={a.user?.name}>
                                   {(a.user?.name || 'U').charAt(0)}
                                 </div>
                               ))

@@ -21,7 +21,7 @@ export const STATUS_CONFIG = {
   IN_PROGRESS: {
     label: 'In Progress',
     dot: 'bg-blue-400',
-    badge: 'bg-[#E6F5F6] text-[#0D5A60] border-[#93CFD4]',
+    badge: 'bg-brand-50 text-brand-800 border-brand-200',
     icon: '🔄',
   },
   COMPLETED: {

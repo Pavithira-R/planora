@@ -108,7 +108,7 @@ export default function SubtaskChecklist({ task, onChange }) {
         <div className="flex items-center gap-3">
           <div className="flex-1 h-2 bg-gray-100 rounded-full overflow-hidden">
             <div
-              className={`h-full rounded-full transition-all duration-300 ${percent === 100 ? 'bg-emerald-500' : 'bg-[#118B95]'}`}
+              className={`h-full rounded-full transition-all duration-300 ${percent === 100 ? 'bg-emerald-500' : 'bg-brand-600'}`}
               style={{ width: `${percent}%` }}
             />
           </div>
@@ -132,7 +132,7 @@ export default function SubtaskChecklist({ task, onChange }) {
                 checked={item.isCompleted}
                 onChange={() => handleToggle(item)}
                 disabled={!canEdit}
-                className="w-4 h-4 accent-[#118B95] cursor-pointer disabled:cursor-not-allowed flex-shrink-0"
+                className="w-4 h-4 accent-brand-600 cursor-pointer disabled:cursor-not-allowed flex-shrink-0"
                 aria-label={`Mark "${item.title}" as ${item.isCompleted ? 'not done' : 'done'}`}
               />
 
@@ -147,7 +147,7 @@ export default function SubtaskChecklist({ task, onChange }) {
                     if (e.key === 'Enter') handleRename(item);
                     if (e.key === 'Escape') setEditingId(null);
                   }}
-                  className="flex-1 min-w-0 border border-gray-200 rounded-lg px-2 py-1 text-[13px] focus:outline-none focus:ring-2 focus:ring-[#118B95]"
+                  className="flex-1 min-w-0 border border-gray-200 rounded-lg px-2 py-1 text-[13px] focus:outline-none focus:ring-2 focus:ring-brand-600"
                 />
               ) : (
                 <span
@@ -165,7 +165,7 @@ export default function SubtaskChecklist({ task, onChange }) {
                   <button
                     type="button"
                     onClick={() => startEditing(item)}
-                    className="text-[10.5px] font-bold text-gray-400 hover:text-[#118B95] cursor-pointer"
+                    className="text-[10.5px] font-bold text-gray-400 hover:text-brand-600 cursor-pointer"
                   >
                     Edit
                   </button>
@@ -191,12 +191,12 @@ export default function SubtaskChecklist({ task, onChange }) {
             maxLength={200}
             onChange={(e) => setNewTitle(e.target.value)}
             placeholder="Add a checklist item..."
-            className="flex-1 border border-gray-200 rounded-xl px-4 py-2 text-[13.5px] focus:outline-none focus:ring-2 focus:ring-[#118B95]"
+            className="flex-1 border border-gray-200 rounded-xl px-4 py-2 text-[13.5px] focus:outline-none focus:ring-2 focus:ring-brand-600"
           />
           <button
             type="submit"
             disabled={!newTitle.trim() || saving}
-            className="px-4 py-2 bg-[#118B95] hover:bg-[#0D5A60] text-white font-bold text-[13px] rounded-xl cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+            className="px-4 py-2 bg-brand-600 hover:bg-brand-800 text-white font-bold text-[13px] rounded-xl cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
           >
             Add
           </button>

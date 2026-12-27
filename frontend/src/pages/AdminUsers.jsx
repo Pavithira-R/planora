@@ -28,8 +28,8 @@ const CustomRoleSelect = ({ value, onChange, disabled, variant = 'form' }) => {
 
   const selectedOption = options.find(o => o.value === String(value));
 
-  const formClass = `px-4 py-2 bg-white dark:bg-slate-900/50 border border-gray-200 dark:border-slate-700 rounded-xl text-[14px] text-gray-900 dark:text-white focus:outline-none flex items-center justify-between transition-colors ${disabled ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer hover:border-[#118B95]'} ${isOpen ? 'ring-2 ring-[#118B95] border-transparent' : ''}`;
-  const tableClass = `text-[13px] font-semibold text-[#0D5A60] dark:text-[#2AA7B3] bg-[#E6F5F6] dark:bg-[#118B95]/10 px-2 py-1 rounded-lg border border-[#BEE3E6] dark:border-[#118B95]/30 flex items-center justify-between gap-2 transition-colors ${disabled ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer hover:border-[#118B95]'} ${isOpen ? 'ring-2 ring-[#118B95]/50' : ''}`;
+  const formClass = `px-4 py-2 bg-white dark:bg-slate-900/50 border border-gray-200 dark:border-slate-700 rounded-xl text-[14px] text-gray-900 dark:text-white focus:outline-none flex items-center justify-between transition-colors ${disabled ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer hover:border-brand-600'} ${isOpen ? 'ring-2 ring-brand-600 border-transparent' : ''}`;
+  const tableClass = `text-[13px] font-semibold text-brand-800 dark:text-brand-500 bg-brand-50 dark:bg-brand-600/10 px-2 py-1 rounded-lg border border-brand-100 dark:border-brand-600/30 flex items-center justify-between gap-2 transition-colors ${disabled ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer hover:border-brand-600'} ${isOpen ? 'ring-2 ring-brand-600/50' : ''}`;
 
   return (
     <div className="relative" ref={selectRef}>
@@ -52,7 +52,7 @@ const CustomRoleSelect = ({ value, onChange, disabled, variant = 'form' }) => {
                 onChange(opt.value);
                 setIsOpen(false);
               }}
-              className={`px-4 py-2.5 hover:bg-[#E6F5F6]/50 cursor-pointer transition-colors text-[13px] font-medium text-[#052D30] ${String(value) === opt.value ? 'bg-[#E6F5F6]/20' : ''}`}
+              className={`px-4 py-2.5 hover:bg-brand-50/50 cursor-pointer transition-colors text-[13px] font-medium text-brand-950 ${String(value) === opt.value ? 'bg-brand-50/20' : ''}`}
             >
               {opt.label}
             </div>
@@ -341,7 +341,7 @@ export default function AdminUsers() {
                 placeholder="Search name/email..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="w-full pl-10 pr-4 py-2 bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-xl text-[14px] text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#118B95] focus:border-transparent transition-colors"
+                className="w-full pl-10 pr-4 py-2 bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-xl text-[14px] text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-600 focus:border-transparent transition-colors"
               />
             </form>
 
@@ -361,7 +361,7 @@ export default function AdminUsers() {
             {/* Add User Button */}
             <button
               onClick={() => setIsModalOpen(true)}
-              className="bg-[#118B95] hover:bg-[#0D5A60] text-white text-[14px] font-bold px-4 py-2 rounded-xl shadow-md shadow-indigo-200 transition-all cursor-pointer"
+              className="bg-brand-600 hover:bg-brand-800 text-white text-[14px] font-bold px-4 py-2 rounded-xl shadow-md shadow-indigo-200 transition-all cursor-pointer"
             >
               + Register User
             </button>
@@ -382,7 +382,7 @@ export default function AdminUsers() {
               onClick={() => setActiveTab(tab.key)}
               className={`py-3 px-6 font-bold text-[14px] border-b-2 -mb-px transition-colors cursor-pointer ${
                 activeTab === tab.key
-                  ? 'border-[#118B95] text-[#118B95]'
+                  ? 'border-brand-600 text-brand-600'
                   : 'border-transparent text-gray-400 dark:text-slate-500 hover:text-gray-600 dark:hover:text-slate-300'
               }`}
             >
@@ -548,7 +548,7 @@ export default function AdminUsers() {
                       placeholder="e.g. John Doe"
                       value={name}
                       onChange={(e) => setName(e.target.value)}
-                      className="px-4 py-2 bg-white dark:bg-slate-900/50 border border-gray-200 dark:border-slate-700 rounded-xl text-[14px] text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#118B95]"
+                      className="px-4 py-2 bg-white dark:bg-slate-900/50 border border-gray-200 dark:border-slate-700 rounded-xl text-[14px] text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-600"
                     />
                   </div>
 
@@ -559,7 +559,7 @@ export default function AdminUsers() {
                       placeholder="e.g. john@example.com"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      className="px-4 py-2 bg-white dark:bg-slate-900/50 border border-gray-200 dark:border-slate-700 rounded-xl text-[14px] text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#118B95]"
+                      className="px-4 py-2 bg-white dark:bg-slate-900/50 border border-gray-200 dark:border-slate-700 rounded-xl text-[14px] text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-600"
                     />
                   </div>
 
@@ -575,7 +575,7 @@ export default function AdminUsers() {
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full mt-2 bg-[#118B95] hover:bg-[#0D5A60] disabled:bg-[#93CFD4] text-white font-bold py-2.5 rounded-xl shadow-md cursor-pointer transition-all"
+                    className="w-full mt-2 bg-brand-600 hover:bg-brand-800 disabled:bg-brand-200 text-white font-bold py-2.5 rounded-xl shadow-md cursor-pointer transition-all"
                   >
                     {isSubmitting ? 'Registering...' : 'Register Account'}
                   </button>
@@ -605,7 +605,7 @@ export default function AdminUsers() {
 
                   <button
                     onClick={closeCreationModal}
-                    className="w-full bg-[#118B95] hover:bg-[#0D5A60] text-white font-bold py-2.5 rounded-xl cursor-pointer"
+                    className="w-full bg-brand-600 hover:bg-brand-800 text-white font-bold py-2.5 rounded-xl cursor-pointer"
                   >
                     Done
                   </button>
@@ -626,7 +626,7 @@ export default function AdminUsers() {
                 <button onClick={() => setApproveModalOpen(false)} className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 text-lg cursor-pointer">✕</button>
               </div>
 
-              <div className="bg-[#E6F5F6]/50 dark:bg-slate-900/50 border border-indigo-100 dark:border-slate-700 p-4 rounded-xl flex flex-col gap-1.5">
+              <div className="bg-brand-50/50 dark:bg-slate-900/50 border border-indigo-100 dark:border-slate-700 p-4 rounded-xl flex flex-col gap-1.5">
                 <div className="text-[12.5px] text-gray-400 dark:text-slate-500 font-bold uppercase">Requester Info</div>
                 <div className="text-[14px] text-indigo-950 dark:text-white font-bold">{requestToApprove.name}</div>
                 <div className="text-[13px] text-gray-500 dark:text-slate-400">{requestToApprove.email}</div>
@@ -653,7 +653,7 @@ export default function AdminUsers() {
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="flex-1 bg-[#118B95] hover:bg-[#0D5A60] disabled:bg-[#93CFD4] text-white font-bold py-2.5 rounded-xl shadow-md transition-all cursor-pointer"
+                    className="flex-1 bg-brand-600 hover:bg-brand-800 disabled:bg-brand-200 text-white font-bold py-2.5 rounded-xl shadow-md transition-all cursor-pointer"
                   >
                     {isSubmitting ? 'Approving...' : 'Confirm Approval'}
                   </button>

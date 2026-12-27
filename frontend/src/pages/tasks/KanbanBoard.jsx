@@ -49,11 +49,11 @@ const COLUMNS = [
       </svg>
     ),
     accentColor: '#118B95',
-    bgCol: 'bg-[#E6F5F6]/60',
-    borderCol: 'border-[#93CFD4]',
-    headerBg: 'bg-[#118B95]',
-    tagBg: 'bg-[#BEE3E6] text-[#0D5A60]',
-    dropBorder: 'border-[#118B95]',
+    bgCol: 'bg-brand-50/60',
+    borderCol: 'border-brand-200',
+    headerBg: 'bg-brand-600',
+    tagBg: 'bg-brand-100 text-brand-800',
+    dropBorder: 'border-brand-600',
   },
   { 
     id: 'COMPLETED', 
@@ -174,12 +174,12 @@ export default function KanbanBoard() {
         <div className="px-6 pt-6 pb-0 flex flex-col sm:flex-row sm:items-center justify-between gap-4 animate-fadeUp relative z-50">
           <div>
             <div className="flex items-center gap-3 mb-1">
-              <div className="w-10 h-10 rounded-xl bg-[#0D5A60] dark:bg-slate-800 flex items-center justify-center shadow-lg shadow-[#0D5A60]/20 dark:shadow-black/20">
+              <div className="w-10 h-10 rounded-xl bg-brand-800 dark:bg-slate-800 flex items-center justify-center shadow-lg shadow-brand-800/20 dark:shadow-black/20">
                 <svg className="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 00-2 2" />
                 </svg>
               </div>
-              <h1 className="text-2xl font-black text-[#0D5A60] dark:text-white tracking-tight">Kanban Board</h1>
+              <h1 className="text-2xl font-black text-brand-800 dark:text-white tracking-tight">Kanban Board</h1>
             </div>
             <p className="text-sm text-gray-500 dark:text-slate-400 font-medium ml-13 pl-0.5">Drag and drop tasks to update their status in real-time.</p>
           </div>
@@ -191,11 +191,11 @@ export default function KanbanBoard() {
               <div className="hidden sm:flex items-center gap-3 bg-white dark:bg-slate-800 rounded-xl px-4 py-2.5 border border-gray-200 dark:border-slate-700 shadow-sm transition-colors duration-200">
                 <div className="flex flex-col items-end">
                   <span className="text-xs font-bold text-gray-500 dark:text-slate-400 uppercase tracking-wider">Progress</span>
-                  <span className="text-lg font-black text-[#118B95] dark:text-[#2AA7B3]">{overallProgress}%</span>
+                  <span className="text-lg font-black text-brand-600 dark:text-brand-500">{overallProgress}%</span>
                 </div>
                 <div className="w-24 h-2 bg-gray-100 dark:bg-slate-700 rounded-full overflow-hidden">
                   <div 
-                    className="h-full bg-gradient-to-r from-[#118B95] to-[#2AA7B3] rounded-full transition-all duration-700"
+                    className="h-full bg-gradient-to-r from-brand-600 to-brand-500 rounded-full transition-all duration-700"
                     style={{ width: `${overallProgress}%` }}
                   />
                 </div>
@@ -206,20 +206,20 @@ export default function KanbanBoard() {
             <div className="relative z-30">
               <button 
                 onClick={() => setIsDropdownOpen(!isDropdownOpen)}
-                className="flex items-center gap-2 bg-white dark:bg-slate-800 rounded-xl px-4 py-2.5 border border-gray-200 dark:border-slate-700 shadow-sm hover:border-[#118B95] dark:hover:border-[#2AA7B3] transition-colors duration-200"
+                className="flex items-center gap-2 bg-white dark:bg-slate-800 rounded-xl px-4 py-2.5 border border-gray-200 dark:border-slate-700 shadow-sm hover:border-brand-600 dark:hover:border-brand-500 transition-colors duration-200"
               >
-                <svg className="w-4 h-4 text-[#118B95] dark:text-[#2AA7B3] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <svg className="w-4 h-4 text-brand-600 dark:text-brand-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" />
                 </svg>
                 
-                <span className="text-sm font-bold text-[#0D5A60] dark:text-[#E6F5F6] whitespace-nowrap">
+                <span className="text-sm font-bold text-brand-800 dark:text-brand-50 whitespace-nowrap">
                   {selectedSource === 'my-tasks' 
                     ? 'My Assigned Tasks' 
                     : projects.find(p => `project-${p.id}` === selectedSource)?.name || 'Project Tasks'}
                 </span>
                 
                 <svg 
-                  className={`w-4 h-4 text-[#118B95] transition-transform duration-200 ${isDropdownOpen ? 'rotate-180' : ''}`} 
+                  className={`w-4 h-4 text-brand-600 transition-transform duration-200 ${isDropdownOpen ? 'rotate-180' : ''}`} 
                   viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"
                 >
                   <path d="m6 9 6 6 6-6"/>
@@ -239,7 +239,7 @@ export default function KanbanBoard() {
                         onClick={() => { setSelectedSource('my-tasks'); setIsDropdownOpen(false); }}
                         className={`w-full text-left px-4 py-2.5 text-sm font-medium transition-colors ${
                           selectedSource === 'my-tasks' 
-                            ? 'bg-[#E6F5F6] text-[#118B95] dark:bg-slate-700 dark:text-[#2AA7B3]' 
+                            ? 'bg-brand-50 text-brand-600 dark:bg-slate-700 dark:text-brand-500' 
                             : 'text-gray-700 dark:text-slate-300 hover:bg-gray-50 dark:hover:bg-slate-700/50'
                         }`}
                       >
@@ -260,7 +260,7 @@ export default function KanbanBoard() {
                             onClick={() => { setSelectedSource(`project-${p.id}`); setIsDropdownOpen(false); }}
                             className={`w-full text-left px-4 py-2 text-sm font-medium transition-colors ${
                               isSelected
-                                ? 'bg-[#E6F5F6] text-[#118B95] dark:bg-slate-700 dark:text-[#2AA7B3]' 
+                                ? 'bg-brand-50 text-brand-600 dark:bg-slate-700 dark:text-brand-500' 
                                 : 'text-gray-700 dark:text-slate-300 hover:bg-gray-50 dark:hover:bg-slate-700/50'
                             }`}
                           >
@@ -345,12 +345,12 @@ export default function KanbanBoard() {
                 <div className="flex-1 overflow-y-auto p-4 flex flex-col gap-3">
                   {isLoading ? (
                     <div className="flex flex-col items-center justify-center h-full gap-3 py-12">
-                      <div className="w-8 h-8 rounded-full border-4 border-[#BEE3E6] border-t-[#118B95] animate-spin" />
+                      <div className="w-8 h-8 rounded-full border-4 border-brand-100 border-t-brand-600 animate-spin" />
                       <span className="text-xs font-bold text-gray-400">Loading tasks...</span>
                     </div>
                   ) : columnTasks.length === 0 ? (
                       <div className={`flex-1 min-h-[160px] rounded-xl border-2 border-dashed flex flex-col items-center justify-center gap-2 transition-all ${
-                      isHovered ? 'border-[#118B95] bg-[#E6F5F6]/50 dark:bg-slate-800/50 scale-[1.02]' : 'border-gray-300/60 dark:border-slate-700'
+                      isHovered ? 'border-brand-600 bg-brand-50/50 dark:bg-slate-800/50 scale-[1.02]' : 'border-gray-300/60 dark:border-slate-700'
                     }`}>
                       <div className="w-10 h-10 rounded-full bg-gray-100 dark:bg-slate-800 flex items-center justify-center">
                         <svg className="w-5 h-5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -391,7 +391,7 @@ export default function KanbanBoard() {
                             </div>
 
                             {/* Title */}
-                            <h4 className="text-sm font-bold text-gray-800 dark:text-white group-hover:text-[#118B95] dark:group-hover:text-[#2AA7B3] transition-colors leading-snug line-clamp-2 mb-2">
+                            <h4 className="text-sm font-bold text-gray-800 dark:text-white group-hover:text-brand-600 dark:group-hover:text-brand-500 transition-colors leading-snug line-clamp-2 mb-2">
                               {task.title}
                             </h4>
 
@@ -419,7 +419,7 @@ export default function KanbanBoard() {
                                       <div
                                         key={i}
                                         title={a.user?.name}
-                                        className="w-6 h-6 rounded-full bg-gradient-to-tr from-[#0D5A60] to-[#2AA7B3] border-2 border-white flex items-center justify-center text-[9px] font-black text-white shadow-sm"
+                                        className="w-6 h-6 rounded-full bg-gradient-to-tr from-brand-800 to-brand-500 border-2 border-white flex items-center justify-center text-[9px] font-black text-white shadow-sm"
                                       >
                                         {getInitials(a.user?.name)}
                                       </div>

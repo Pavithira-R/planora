@@ -107,11 +107,11 @@ export default function CommentSection({ taskId }) {
             value={newComment}
             onChange={(e) => setNewComment(e.target.value)}
             placeholder="Write a comment..."
-            className="flex-1 border border-gray-200 rounded-xl px-4 py-2 text-[13.5px] focus:outline-none focus:ring-2 focus:ring-[#118B95]"
+            className="flex-1 border border-gray-200 rounded-xl px-4 py-2 text-[13.5px] focus:outline-none focus:ring-2 focus:ring-brand-600"
           />
           <button
             type="submit"
-            className="px-4 py-2 bg-[#118B95] hover:bg-[#0D5A60] text-white font-bold text-[13px] rounded-xl cursor-pointer"
+            className="px-4 py-2 bg-brand-600 hover:bg-brand-800 text-white font-bold text-[13px] rounded-xl cursor-pointer"
           >
             Send
           </button>
@@ -142,7 +142,7 @@ export default function CommentSection({ taskId }) {
                         setEditingCommentId(comment.id);
                         setEditingContent(comment.content);
                       }}
-                      className="text-[10.5px] font-bold text-gray-400 hover:text-[#118B95]"
+                      className="text-[10.5px] font-bold text-gray-400 hover:text-brand-600"
                     >
                       Edit
                     </button>
@@ -168,7 +168,7 @@ export default function CommentSection({ taskId }) {
                   />
                   <button
                     onClick={() => handleUpdateComment(comment.id)}
-                    className="px-2.5 py-1 bg-[#118B95] text-white rounded-lg text-[11px] font-bold"
+                    className="px-2.5 py-1 bg-brand-600 text-white rounded-lg text-[11px] font-bold"
                   >
                     Save
                   </button>

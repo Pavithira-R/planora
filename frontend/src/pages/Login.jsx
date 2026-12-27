@@ -37,15 +37,15 @@ export default function Login() {
     <div className="min-h-screen bg-[#F0F4F5] dark:bg-slate-900 flex items-center justify-center p-4 font-sans relative overflow-hidden transition-colors duration-300">
       
       {/* ── Background Decorations ── */}
-      <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-[#BEE3E6] rounded-full mix-blend-multiply filter blur-[120px] opacity-70 animate-blob" />
-      <div className="absolute top-[20%] right-[-10%] w-[35%] h-[35%] bg-[#93CFD4] rounded-full mix-blend-multiply filter blur-[100px] opacity-60 animate-blob animation-delay-2000" />
-      <div className="absolute bottom-[-10%] left-[20%] w-[30%] h-[30%] bg-[#118B95] rounded-full mix-blend-multiply filter blur-[130px] opacity-30 animate-blob animation-delay-4000" />
+      <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-brand-100 rounded-full mix-blend-multiply filter blur-[120px] opacity-70 animate-blob" />
+      <div className="absolute top-[20%] right-[-10%] w-[35%] h-[35%] bg-brand-200 rounded-full mix-blend-multiply filter blur-[100px] opacity-60 animate-blob animation-delay-2000" />
+      <div className="absolute bottom-[-10%] left-[20%] w-[30%] h-[30%] bg-brand-600 rounded-full mix-blend-multiply filter blur-[130px] opacity-30 animate-blob animation-delay-4000" />
 
       {/* ── Outer Card Container ── */}
-      <div className="w-full max-w-[1100px] h-auto min-h-[600px] bg-white dark:bg-slate-800 rounded-3xl overflow-hidden flex shadow-2xl shadow-[#0D5A60]/10 dark:shadow-black/40 relative z-10 transition-colors duration-300">
+      <div className="w-full max-w-[1100px] h-auto min-h-[600px] bg-white dark:bg-slate-800 rounded-3xl overflow-hidden flex shadow-2xl shadow-brand-800/10 dark:shadow-black/40 relative z-10 transition-colors duration-300">
 
         {/* ══ LEFT SIDE — Image Panel ══════════════════════════════ */}
-        <div className="hidden lg:flex relative w-[52%] flex-shrink-0 bg-[#0D5A60] overflow-hidden">
+        <div className="hidden lg:flex relative w-[52%] flex-shrink-0 bg-brand-800 overflow-hidden">
           
           {/* Background image fills the entire panel */}
           <img
@@ -55,7 +55,7 @@ export default function Login() {
           />
 
           {/* Subtle dark gradient overlay at top and bottom for text legibility */}
-          <div className="absolute inset-0 bg-gradient-to-b from-[#0D5A60]/70 via-transparent to-[#0D5A60]/80" />
+          <div className="absolute inset-0 bg-gradient-to-b from-brand-800/70 via-transparent to-brand-800/80" />
 
           {/* Top Label */}
           <div className="absolute top-6 left-6 z-10">
@@ -71,32 +71,32 @@ export default function Login() {
           {/* Dotted pattern — top right */}
           <div className="absolute top-8 right-8 grid grid-cols-7 gap-[6px] opacity-30 pointer-events-none">
             {Array.from({ length: 35 }).map((_, i) => (
-              <div key={i} className="w-[4px] h-[4px] rounded-full bg-[#118B95]" />
+              <div key={i} className="w-[4px] h-[4px] rounded-full bg-brand-600" />
             ))}
           </div>
 
           {/* Decorative circle — bottom right */}
-          <div className="absolute bottom-[-60px] right-[-60px] w-44 h-44 rounded-full bg-[#E6F5F6] opacity-60 pointer-events-none" />
+          <div className="absolute bottom-[-60px] right-[-60px] w-44 h-44 rounded-full bg-brand-50 opacity-60 pointer-events-none" />
           {/* Decorative small circle — top right mid */}
-          <div className="absolute top-[38%] right-[-20px] w-14 h-14 rounded-full bg-[#BEE3E6] opacity-40 pointer-events-none" />
+          <div className="absolute top-[38%] right-[-20px] w-14 h-14 rounded-full bg-brand-100 opacity-40 pointer-events-none" />
 
           {/* ── Header Area (Logo & Theme Toggle) ── */}
           <div className="flex justify-between items-center mb-10 relative z-10">
             {/* Logo */}
             <div className="flex items-center gap-3">
               <div className="grid grid-cols-2 gap-[3px]">
-                <div className="w-4 h-4 rounded-sm bg-[#118B95]" />
-                <div className="w-4 h-4 rounded-sm bg-[#2AA7B3]" />
-                <div className="w-4 h-4 rounded-sm bg-[#2AA7B3]" />
-                <div className="w-4 h-4 rounded-sm bg-[#0D5A60]" />
+                <div className="w-4 h-4 rounded-sm bg-brand-600" />
+                <div className="w-4 h-4 rounded-sm bg-brand-500" />
+                <div className="w-4 h-4 rounded-sm bg-brand-500" />
+                <div className="w-4 h-4 rounded-sm bg-brand-800" />
               </div>
-              <span className="text-xl font-black text-[#0D5A60] dark:text-[#E6F5F6] tracking-widest uppercase">TaskFlow</span>
+              <span className="text-xl font-black text-brand-800 dark:text-brand-50 tracking-widest uppercase">TaskFlow</span>
             </div>
 
             {/* Dark Mode Toggle */}
             <button
               onClick={toggleTheme}
-              className="p-2 rounded-full text-gray-400 hover:text-[#118B95] hover:bg-gray-100 dark:hover:bg-slate-700 dark:hover:text-white transition-colors"
+              className="p-2 rounded-full text-gray-400 hover:text-brand-600 hover:bg-gray-100 dark:hover:bg-slate-700 dark:hover:text-white transition-colors"
               title="Toggle Dark Mode"
             >
               {isDarkMode ? (
@@ -145,7 +145,7 @@ export default function Login() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
-                className="w-full pl-12 pr-4 py-4 border border-gray-200 dark:border-slate-700 rounded-2xl text-sm text-gray-800 dark:text-white font-medium bg-gray-50 dark:bg-slate-900/50 focus:outline-none focus:bg-white dark:focus:bg-slate-900 focus:border-[#118B95] focus:ring-2 focus:ring-[#118B95]/10 transition-all placeholder:text-gray-300 dark:placeholder:text-slate-500"
+                className="w-full pl-12 pr-4 py-4 border border-gray-200 dark:border-slate-700 rounded-2xl text-sm text-gray-800 dark:text-white font-medium bg-gray-50 dark:bg-slate-900/50 focus:outline-none focus:bg-white dark:focus:bg-slate-900 focus:border-brand-600 focus:ring-2 focus:ring-brand-600/10 transition-all placeholder:text-gray-300 dark:placeholder:text-slate-500"
               />
             </div>
 
@@ -162,12 +162,12 @@ export default function Login() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 required
-                className="w-full pl-12 pr-12 py-4 border border-gray-200 dark:border-slate-700 rounded-2xl text-sm text-gray-800 dark:text-white font-medium bg-gray-50 dark:bg-slate-900/50 focus:outline-none focus:bg-white dark:focus:bg-slate-900 focus:border-[#118B95] focus:ring-2 focus:ring-[#118B95]/10 transition-all placeholder:text-gray-300 dark:placeholder:text-slate-500"
+                className="w-full pl-12 pr-12 py-4 border border-gray-200 dark:border-slate-700 rounded-2xl text-sm text-gray-800 dark:text-white font-medium bg-gray-50 dark:bg-slate-900/50 focus:outline-none focus:bg-white dark:focus:bg-slate-900 focus:border-brand-600 focus:ring-2 focus:ring-brand-600/10 transition-all placeholder:text-gray-300 dark:placeholder:text-slate-500"
               />
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-[#118B95] transition-colors cursor-pointer"
+                className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-brand-600 transition-colors cursor-pointer"
               >
                 {showPassword ? (
                   <svg className="w-[18px] h-[18px]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -184,7 +184,7 @@ export default function Login() {
 
             {/* Forgot Password */}
             <div className="flex justify-end -mt-1">
-              <Link to="/forgot-password" className="text-sm font-semibold text-[#118B95] hover:text-[#0D5A60] transition-colors">
+              <Link to="/forgot-password" className="text-sm font-semibold text-brand-600 hover:text-brand-800 transition-colors">
                 Forgot password ?
               </Link>
             </div>
@@ -194,9 +194,9 @@ export default function Login() {
               type="submit"
               disabled={isLoading}
               className="w-full py-4 rounded-2xl text-base font-bold text-white transition-all duration-300 mt-1
-                bg-gradient-to-r from-[#118B95] to-[#0D5A60]
-                hover:from-[#0D5A60] hover:to-[#094246]
-                hover:shadow-xl hover:shadow-[#118B95]/25 hover:-translate-y-0.5
+                bg-gradient-to-r from-brand-600 to-brand-800
+                hover:from-brand-800 hover:to-brand-900
+                hover:shadow-xl hover:shadow-brand-600/25 hover:-translate-y-0.5
                 disabled:opacity-70 disabled:cursor-not-allowed disabled:translate-y-0 disabled:shadow-none
                 flex items-center justify-center gap-2"
             >
@@ -216,7 +216,7 @@ export default function Login() {
           {/* Sign-up prompt */}
           <p className="mt-6 text-center text-sm text-gray-500 dark:text-slate-400 font-medium relative z-10">
             Don&apos;t have an account?{' '}
-            <Link to="/register" className="font-bold text-[#118B95] hover:text-[#0D5A60] transition-colors">
+            <Link to="/register" className="font-bold text-brand-600 hover:text-brand-800 transition-colors">
               Request access
             </Link>
           </p>

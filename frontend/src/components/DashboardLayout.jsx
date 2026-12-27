@@ -212,19 +212,19 @@ export default function DashboardLayout({ children }) {
         onClick={() => { if(!item.to.startsWith('#')) navigate(item.to); setSidebarOpen(false); }}
         className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-sm font-semibold transition-all duration-200 cursor-pointer text-left relative ${
           active
-            ? 'bg-white dark:bg-slate-800 text-[#0D5A60] dark:text-white shadow-lg shadow-black/10'
+            ? 'bg-white dark:bg-slate-800 text-brand-800 dark:text-white shadow-lg shadow-black/10'
             : 'text-white/60 hover:bg-white/10 hover:text-white'
         }`}
       >
         {active && (
-          <span className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-5 bg-[#2AA7B3] rounded-r-full" />
+          <span className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-5 bg-brand-500 rounded-r-full" />
         )}
         <div className="flex items-center gap-3">
-          <span className={`transition-colors ${active ? 'text-[#118B95] dark:text-[#2AA7B3]' : 'text-white/50'}`}>{item.icon}</span>
+          <span className={`transition-colors ${active ? 'text-brand-600 dark:text-brand-500' : 'text-white/50'}`}>{item.icon}</span>
           <span>{item.label}</span>
         </div>
         {item.label === 'Messages' && hasNewMessage && (
-          <span className="w-2 h-2 rounded-full bg-[#2AA7B3] shadow-[0_0_8px_rgba(42,167,179,0.9)]" />
+          <span className="w-2 h-2 rounded-full bg-brand-500 shadow-[0_0_8px_rgba(42,167,179,0.9)]" />
         )}
       </button>
     );
@@ -242,7 +242,7 @@ export default function DashboardLayout({ children }) {
       )}
 
       {/* ── Sidebar ── */}
-      <aside className={`flex flex-col w-64 bg-[#0D5A60] dark:bg-slate-950 fixed top-0 left-0 h-full z-40 overflow-hidden transition-transform duration-300 md:translate-x-0 ${sidebarOpen ? 'translate-x-0' : '-translate-x-full'}`}>
+      <aside className={`flex flex-col w-64 bg-brand-800 dark:bg-slate-950 fixed top-0 left-0 h-full z-40 overflow-hidden transition-transform duration-300 md:translate-x-0 ${sidebarOpen ? 'translate-x-0' : '-translate-x-full'}`}>
 
         {/* ── Professional Geometric Background Elements ── */}
         <div className="absolute inset-0 pointer-events-none overflow-hidden transition-opacity duration-200">
@@ -254,7 +254,7 @@ export default function DashboardLayout({ children }) {
           <div className="absolute top-[35%] -left-[30%] w-[120%] h-[80px] bg-gradient-to-r from-transparent to-white/[0.05] dark:to-white/[0.02] transform -rotate-12 rounded-[30px] border border-white/5" />
           
           {/* Bottom-right angled accent panel */}
-          <div className="absolute -bottom-[5%] -right-[10%] w-[100%] h-[150px] bg-[#2AA7B3]/10 dark:bg-[#118B95]/10 transform -rotate-12 rounded-[50px] border border-white/10 dark:border-white/5" />
+          <div className="absolute -bottom-[5%] -right-[10%] w-[100%] h-[150px] bg-brand-500/10 dark:bg-brand-600/10 transform -rotate-12 rounded-[50px] border border-white/10 dark:border-white/5" />
 
           {/* Subtle noise/texture overlay to make it look premium */}
           <div 
@@ -282,7 +282,7 @@ export default function DashboardLayout({ children }) {
         {/* ── User Card ── */}
         <div className="relative z-10 mx-4 mb-5">
           <div className="bg-white/10 border border-white/15 backdrop-blur rounded-2xl p-3 flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#2AA7B3] to-[#118B95] flex items-center justify-center text-white font-black text-sm shadow-md shrink-0">
+            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-500 to-brand-600 flex items-center justify-center text-white font-black text-sm shadow-md shrink-0">
               {(user?.name || 'U').charAt(0).toUpperCase()}
             </div>
             <div className="min-w-0 flex-1">
@@ -323,7 +323,7 @@ export default function DashboardLayout({ children }) {
         <header className="sticky top-0 z-20 bg-white dark:bg-slate-800 border-b border-[#E2E8F0] dark:border-slate-700 px-6 h-16 flex items-center justify-between transition-colors duration-200">
           
           {/* Mobile menu button */}
-          <button onClick={() => setSidebarOpen(true)} className="md:hidden text-gray-500 hover:text-[#118B95] cursor-pointer">
+          <button onClick={() => setSidebarOpen(true)} className="md:hidden text-gray-500 hover:text-brand-600 cursor-pointer">
             <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
             </svg>
@@ -338,7 +338,7 @@ export default function DashboardLayout({ children }) {
             {(user?.role !== 'COLLABORATOR' && user?.role !== 'ADMIN') && (
               <button 
                 onClick={() => navigate('/tasks/create')}
-                className="hidden md:flex items-center gap-1.5 px-3 py-1.5 bg-[#118B95] hover:bg-[#0D5A60] text-white text-sm font-medium rounded-lg transition-colors shadow-sm"
+                className="hidden md:flex items-center gap-1.5 px-3 py-1.5 bg-brand-600 hover:bg-brand-800 text-white text-sm font-medium rounded-lg transition-colors shadow-sm"
               >
                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
@@ -352,7 +352,7 @@ export default function DashboardLayout({ children }) {
             {/* Dark Mode Toggle */}
             <button
               onClick={toggleTheme}
-              className="relative p-1.5 rounded-full text-gray-500 hover:text-[#118B95] hover:bg-[#E6F5F6] dark:text-slate-400 dark:hover:text-white dark:hover:bg-slate-700 transition-colors"
+              className="relative p-1.5 rounded-full text-gray-500 hover:text-brand-600 hover:bg-brand-50 dark:text-slate-400 dark:hover:text-white dark:hover:bg-slate-700 transition-colors"
               title="Toggle Dark Mode"
             >
               {isDarkMode ? (
@@ -369,7 +369,7 @@ export default function DashboardLayout({ children }) {
             {/* Notification Bell Button */}
             <button 
               onClick={() => setIsNotificationOpen(true)}
-              className="relative text-gray-500 hover:text-[#118B95] cursor-pointer p-1 rounded-full hover:bg-[#E6F5F6] transition-colors"
+              className="relative text-gray-500 hover:text-brand-600 cursor-pointer p-1 rounded-full hover:bg-brand-50 transition-colors"
             >
               <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
@@ -382,7 +382,7 @@ export default function DashboardLayout({ children }) {
             {/* Topbar Avatar */}
             <div 
               onClick={() => navigate('/settings')}
-              className="w-8 h-8 rounded-full bg-gradient-to-tr from-[#0D5A60] to-[#2AA7B3] flex items-center justify-center text-white font-bold text-xs shadow-sm cursor-pointer hover:shadow-md hover:scale-105 transition-all"
+              className="w-8 h-8 rounded-full bg-gradient-to-tr from-brand-800 to-brand-500 flex items-center justify-center text-white font-bold text-xs shadow-sm cursor-pointer hover:shadow-md hover:scale-105 transition-all"
             >
               {(user?.name || 'U').charAt(0).toUpperCase()}
             </div>
