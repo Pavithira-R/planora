@@ -6,21 +6,16 @@ RUN apk add --no-cache openssl
 
 WORKDIR /app
 
-# Copy package files
+# Install the exact versions from package-lock.json
 COPY package*.json ./
 COPY prisma ./prisma/
-
-# Install dependencies
-RUN npm install
+RUN npm ci
 
 # Copy source code
 COPY . .
 
-# Generate Prisma client
-RUN npx prisma generate
-
-# Build TypeScript
-RUN npm run build
+# Generate the Prisma client and build the app and the seed script
+RUN npx prisma generate && npm run build
 
 # Production stage
 FROM node:24-alpine
@@ -30,14 +25,13 @@ RUN apk add --no-cache openssl
 
 WORKDIR /app
 
-# Install production dependencies only
+# Install production dependencies only, generate the Prisma client
+# and remove the npm download cache to keep the image small
 COPY package*.json ./
 COPY prisma ./prisma/
-RUN npm install --omit=dev
+RUN npm ci --omit=dev && npx prisma generate && npm cache clean --force
 
-# Copy generated prisma client and build output
-COPY --from=builder /app/node_modules/.prisma ./node_modules/.prisma
-COPY --from=builder /app/node_modules/@prisma ./node_modules/@prisma
+# Build output; src/routes is also read at runtime for the API docs
 COPY --from=builder /app/dist ./dist
 COPY --from=builder /app/src ./src
 
