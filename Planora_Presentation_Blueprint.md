@@ -1,4 +1,4 @@
-# TaskFlow – Task Management System
+# Planora – Task Management System
 ## Premium Corporate Presentation Content & Blueprint
 
 > **Design System Blueprint**
@@ -11,7 +11,7 @@
 
 ### Slide 1: Cover
 - **Layout:** Centered, large curved teal shape sweeping from the bottom right.
-- **Title (Dark Teal, Bold):** TaskFlow
+- **Title (Dark Teal, Bold):** Planora
 - **Subtitle (Primary Teal):** Task Management System
 - **Body:** [Group Information / Presenter Names]
 - **Image:** Subtle transparent diagonal lines in the background.
@@ -20,7 +20,7 @@
 
 ### Slide 2: Introduction
 - **Layout:** Left-aligned text, right-aligned circular image (Professional office teamwork).
-- **Title:** Welcome to TaskFlow
+- **Title:** Welcome to Planora
 - **Content:** 
   - A modern, intuitive platform designed to streamline team collaboration.
   - Built to bring clarity to complex projects and everyday workflows.

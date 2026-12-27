@@ -1,7 +1,7 @@
 {
   "info": {
     "_postman_id": "d3ac4067-895f-486b-b99c-a069c6cacec5",
-    "name": "TaskFlow API Tests",
+    "name": "Planora API Tests",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
     "_exporter_id": "55901253",
     "_collection_link": "https://go.postman.co/collection/55901253-d3ac4067-895f-486b-b99c-a069c6cacec5?source=collection_link"

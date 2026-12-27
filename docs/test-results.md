@@ -1,4 +1,4 @@
-# TaskFlow API Test Results
+# Planora API Test Results
 ## Testing Environment
 - Base URL: http://localhost:5000
 - Database: PostgreSQL (task_management_db)

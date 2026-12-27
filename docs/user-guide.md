@@ -1,4 +1,4 @@
-# TaskFlow User Guide
+# Planora User Guide
 
 ## Getting Started
 

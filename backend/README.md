@@ -1,4 +1,4 @@
-# TaskFlow - Task Management System
+# Planora - Task Management System
 
 > A full-stack Task Management System built for INTE 21323 at the University of Kelaniya, Department of Industrial Management.
 
@@ -18,7 +18,7 @@
 
 ## Overview
 
-TaskFlow helps teams plan, organize, track, and complete tasks efficiently in real time — similar to tools like Trello, Asana, and Jira.
+Planora helps teams plan, organize, track, and complete tasks efficiently in real time — similar to tools like Trello, Asana, and Jira.
 
 **Key Features:**
 - JWT-based authentication with role-based access control (RBAC)
