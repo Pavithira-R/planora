@@ -69,3 +69,18 @@ jobs:
 
       - name: Test
         run: npm test --if-present
+
+  docker:
+    name: Docker images
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      # Builds the same images that docker compose uses, without starting them
+      - name: Build backend image
+        run: docker build -t taskflow-backend:ci backend
+
+      - name: Build frontend image
+        run: docker build -t taskflow-frontend:ci frontend

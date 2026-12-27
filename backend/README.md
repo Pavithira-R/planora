@@ -65,7 +65,7 @@ TaskFlow helps teams plan, organize, track, and complete tasks efficiently in re
 ## Setup & Installation
 
 ### Prerequisites
-- Node.js v18+
+- Node.js 24 (the version is in `.nvmrc`)
 - PostgreSQL
 - npm or pnpm
 - Docker (optional)
@@ -113,11 +113,20 @@ The server will start at `http://localhost:5000`
 
 ### Running with Docker
 
-1. Ensure Docker is running
-2. Run the following command:
+1. Ensure Docker is running.
+2. Create a `.env` file in the project's top folder (next to `docker-compose.yml`) with the same settings as `backend/.env.example`. The database is not part of the compose file, so `DATABASE_URL` must point to a PostgreSQL server the container can reach. `localhost` inside a container means the container itself; for a database running on your own computer, use `host.docker.internal` instead.
+3. Build and start the app from the top folder:
 ```bash
-docker-compose up --build
+docker compose up -d --build
 ```
+   The app is then at `http://localhost`; nginx passes `/api`, `/api-docs` and the live chat on to the backend.
+4. New database migrations are applied each time the backend container starts.
+5. Create the first admin account (only needed once):
+```bash
+docker compose exec -e SEED_ADMIN_EMAIL=you@example.com -e SEED_ADMIN_PASSWORD='<strong password>' backend npm run seed:prod
+```
+
+Uploaded files are kept in the `uploads` Docker volume, so they stay when the containers are rebuilt. `docker compose down` stops the app cleanly.
 
 ---
 
@@ -131,7 +140,7 @@ Outside production, the seed creates these demo users (for local use only):
 | Project Manager | pm@gmail.com | @Manager1234 |
 | Collaborator | collab@gmail.com | @Collab1234 |
 
-With `NODE_ENV=production`, no demo users are created. Set `SEED_ADMIN_EMAIL` and `SEED_ADMIN_PASSWORD` (and optionally `SEED_ADMIN_NAME`) to create the first admin; the seed stops if they are missing or the password is too weak. Users that already exist are never changed by the seed.
+With `NODE_ENV=production`, no demo users are created. Set `SEED_ADMIN_EMAIL` and `SEED_ADMIN_PASSWORD` (and optionally `SEED_ADMIN_NAME`) to create the first admin; the seed stops if they are missing or the password is too weak. Users that already exist are never changed by the seed. On a built server, and in Docker, run the compiled seed with `npm run seed:prod` instead of `npx prisma db seed`.
 
 ---
 

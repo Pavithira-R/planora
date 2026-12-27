@@ -183,6 +183,8 @@ The **Build and Test** workflow ([.github/workflows/ci.yml](../.github/workflows
 3. builds the app
 4. runs `npm test`
 
+A third job builds the backend and frontend Docker images, so a change that breaks the Docker build is caught before it is merged.
+
 Run `npm run lint` in `backend/` and `frontend/` before pushing; the check fails on any lint error. The backend uses the recommended JavaScript and TypeScript rules ([eslint.config.mjs](../backend/eslint.config.mjs)); names starting with `_` may stay unused.
 
-A pull request should only be merged when both jobs pass.
+A pull request should only be merged when all three jobs pass.
