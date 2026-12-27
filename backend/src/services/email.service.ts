@@ -40,6 +40,12 @@ export class EmailService {
     const smtpUser = process.env.SMTP_USER;
 
     if (!transporter) {
+      // Emails can hold temporary passwords and reset codes, which must not end up in server logs
+      if (process.env.NODE_ENV === 'production') {
+        console.warn(`[EMAIL WARNING] SMTP is not configured, so the email "${options.subject}" was not sent.`);
+        return { messageId: 'not-sent-' + Date.now() };
+      }
+
       console.warn('[EMAIL WARNING] SMTP credentials not set in environment variables. Falling back to console log.');
       console.log(`
 ===========================================================================
