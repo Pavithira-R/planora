@@ -43,4 +43,6 @@ USER node
 
 EXPOSE 5000
 
-CMD ["npm", "start"]
+# Apply any new database migrations, then start the server.
+# exec lets the server receive the stop signal from Docker directly.
+CMD ["sh", "-c", "node_modules/.bin/prisma migrate deploy && exec node dist/server.js"]
