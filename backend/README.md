@@ -113,20 +113,14 @@ The server will start at `http://localhost:5000`
 
 ### Running with Docker
 
-1. Ensure Docker is running.
-2. Create a `.env` file in the project's top folder (next to `docker-compose.yml`) with the same settings as `backend/.env.example`. The database is not part of the compose file, so `DATABASE_URL` must point to a PostgreSQL server the container can reach. `localhost` inside a container means the container itself; for a database running on your own computer, use `host.docker.internal` instead.
-3. Build and start the app from the top folder:
+The whole app (database, API and website) runs with one command:
+
 ```bash
+cp .env.example .env      # in the project's top folder, then fill in the passwords
 docker compose up -d --build
 ```
-   The app is then at `http://localhost`; nginx passes `/api`, `/api-docs` and the live chat on to the backend.
-4. New database migrations are applied each time the backend container starts.
-5. Create the first admin account (only needed once):
-```bash
-docker compose exec -e SEED_ADMIN_EMAIL=you@example.com -e SEED_ADMIN_PASSWORD='<strong password>' backend npm run seed:prod
-```
 
-Uploaded files are kept in the `uploads` Docker volume, so they stay when the containers are rebuilt. `docker compose down` stops the app cleanly.
+The app is then at `http://localhost`. See the [Docker guide](../docs/docker.md) for a step-by-step explanation, creating the first admin account, everyday commands and troubleshooting.
 
 ---
 

@@ -98,7 +98,7 @@ Test files mirror the source folders and end in `.test.ts` (backend) or `.test.j
 | Password reset safety | The reset code is only sent by email, never in the reply or the log; the reply is the same for unknown emails; codes and temporary passwords come from a secure random generator |
 | Reports | Unknown report types and filter values are refused before querying; tasks of deleted projects are left out |
 | Rate limits | Login, reset-code guesses (per address and per email), reset-code requests and sign-ups are limited; successful logins are not counted |
-| Emails | Names and emails typed by users are shown as text, not HTML, in every email; every email uses the app name |
+| Emails | Names and emails typed by users are shown as text, not HTML, in every email; every email uses the app name; on a server without email settings, email contents (reset codes, temporary passwords) are not written to the log |
 | Seed | Demo accounts only outside production; a production admin from settings; existing accounts are never changed |
 | Access requests | Approving creates a user who must change a temporary password that meets the password rules; role mapping; requests can only be handled once; duplicate emails; rejection email |
 | Roles | Each role can only reach the routes and actions it is allowed to |
