@@ -25,6 +25,7 @@ import searchRoutes from './routes/search.routes';
 import { config } from './config/env';
 import { errorHandler } from './middlewares/error.middleware';
 import { notFoundHandler } from './middlewares/notFound.middleware';
+import { serveFrontend } from './middlewares/frontend.middleware';
 import swaggerUi from 'swagger-ui-express';
 import { swaggerSpec } from './swagger';
 
@@ -71,6 +72,11 @@ app.use('/api/notifications', notificationRoutes);
 app.use('/api/users', generalUserRoutes);
 app.use('/api/messages', messageRoutes);
 app.use('/api/reports', reportRoutes);
+
+// The website, when this server also serves it (otherwise nginx does)
+if (config.FRONTEND_DIR) {
+  app.use(serveFrontend(config.FRONTEND_DIR));
+}
 
 // Handle 404
 app.use(notFoundHandler);

@@ -14,6 +14,8 @@ interface EnvConfig {
   TRUST_PROXY: number;
   // Websites allowed to call the API from another address (true = any, false = none)
   CORS_ORIGIN: boolean | string[];
+  // Folder with the built website, when this server also serves it (see deploy/render)
+  FRONTEND_DIR?: string;
 
   // Database
   DATABASE_URL: string;
@@ -70,6 +72,7 @@ export const config: EnvConfig = {
     'development',
   TRUST_PROXY: Number(process.env.TRUST_PROXY) || 0,
   CORS_ORIGIN: parseCorsOrigin(process.env.CORS_ORIGIN),
+  FRONTEND_DIR: process.env.FRONTEND_DIR ? path.resolve(process.env.FRONTEND_DIR) : undefined,
 
   // Database
   DATABASE_URL: process.env.DATABASE_URL!,
