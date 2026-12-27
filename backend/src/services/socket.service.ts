@@ -5,6 +5,7 @@ import { prisma } from '../config/database';
 import { NotificationType } from '@prisma/client';
 import { MessageService } from './message.service';
 import { AppError } from '../utils/AppError';
+import { config } from '../config/env';
 
 export class SocketService {
   private static io: SocketIOServer | null = null;
@@ -14,7 +15,7 @@ export class SocketService {
   public static init(server: http.Server): SocketIOServer {
     this.io = new SocketIOServer(server, {
       cors: {
-        origin: '*', // Allows frontend development connections
+        origin: config.CORS_ORIGIN,
         methods: ['GET', 'POST'],
       },
     });

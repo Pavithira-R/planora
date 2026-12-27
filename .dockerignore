@@ -1,0 +1,11 @@
+# For images built from the project's top folder (deploy/render/Dockerfile)
+.git
+.github
+docs
+**/node_modules
+**/dist
+**/coverage
+**/tests
+**/.env
+**/*.log
+backend/uploads
