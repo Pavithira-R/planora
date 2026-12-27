@@ -120,6 +120,7 @@ Test files mirror the source folders and end in `.test.ts` (backend) or `.test.j
 | Area | What the tests check |
 |---|---|
 | `BrandLogo` | Shows the app name; the browser tab title uses the same name |
+| Dashboard page (admin) | User, active account and workspace counts; recently added users with their role |
 | Admin Users page | Access Requests tab: pending count, approve with a role, reject after confirmation; user search runs on submit only |
 | Register page | Name and email checks before sending; trimmed values sent; confirmation and server error messages; link back to sign in |
 | Messages page | Chat errors from the server are shown as a toast; message length is limited to 2,000 characters |

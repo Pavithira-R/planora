@@ -62,7 +62,7 @@ export default function Dashboard() {
         if (isAdmin) {
           const [usersRes, projRes] = await Promise.all([
             adminService.getUsersList(),
-            projectService.getProjects(),
+            projectService.getAllProjects(),
           ]);
           
           if (usersRes.success && projRes.success) {
@@ -203,7 +203,7 @@ export default function Dashboard() {
                         {u.isActive ? 'Active' : 'Inactive'}
                       </span>
                       <span className="text-xs font-semibold px-2.5 py-1 bg-gray-50 text-gray-600 rounded-lg border border-gray-200">
-                        {u.role}
+                        {u.role?.name}
                       </span>
                     </div>
                   </div>
