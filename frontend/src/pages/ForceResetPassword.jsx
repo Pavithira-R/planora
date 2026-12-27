@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import PasswordPolicy from '../components/PasswordPolicy';
 import { useAuth } from '../hooks/useAuth';
+import { APP_NAME } from '../config/brand';
 
 export default function ForceResetPassword() {
   const [temporaryPassword, setTemporaryPassword] = useState('');
@@ -31,7 +32,7 @@ export default function ForceResetPassword() {
     ? 'border-red-300   focus:border-red-400   focus:shadow-[0_0_0_3px_rgba(239,68,68,0.12)]'
     : passwordsMatch
     ? 'border-emerald-300 focus:border-emerald-400 focus:shadow-[0_0_0_3px_rgba(16,185,129,0.12)]'
-    : 'border-gray-200  focus:border-[#118B95] focus:shadow-[0_0_0_3px_rgba(17,139,149,0.12)]';
+    : 'border-gray-200  focus:border-brand-600 focus:shadow-[0_0_0_3px_rgba(17,139,149,0.12)]';
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -62,10 +63,10 @@ export default function ForceResetPassword() {
     }
   };
 
-  const inputCls = 'w-full pl-[38px] pr-3.5 py-[10px] text-[13.5px] text-gray-900 dark:text-white bg-gray-50 dark:bg-slate-900/50 border-[1.5px] border-gray-200 dark:border-slate-700 rounded-[10px] outline-none transition-all duration-150 font-medium placeholder:text-gray-400 dark:placeholder:text-slate-500 focus:border-[#118B95] focus:bg-white dark:focus:bg-slate-900 focus:shadow-[0_0_0_3px_rgba(17,139,149,0.12)]';
+  const inputCls = 'w-full pl-[38px] pr-3.5 py-[10px] text-[13.5px] text-gray-900 dark:text-white bg-gray-50 dark:bg-slate-900/50 border-[1.5px] border-gray-200 dark:border-slate-700 rounded-[10px] outline-none transition-all duration-150 font-medium placeholder:text-gray-400 dark:placeholder:text-slate-500 focus:border-brand-600 focus:bg-white dark:focus:bg-slate-900 focus:shadow-[0_0_0_3px_rgba(17,139,149,0.12)]';
 
   return (
-    <div className="flex min-h-screen font-sans bg-[#E6F5F6] dark:bg-slate-900 relative transition-colors duration-300">
+    <div className="flex min-h-screen font-sans bg-brand-50 dark:bg-slate-900 relative transition-colors duration-300">
 
       {/* ── Floating Success Toast Notification ── */}
       {success && (
@@ -84,26 +85,26 @@ export default function ForceResetPassword() {
       )}
 
       {/* ── Left panel (desktop only) ───────────────────── */}
-      <div className="hidden lg:flex relative w-1/2 flex-shrink-0 bg-[#0D5A60] overflow-hidden">
+      <div className="hidden lg:flex relative w-1/2 flex-shrink-0 bg-brand-800 overflow-hidden">
         {/* Background image fills the entire panel */}
         <img
           src="/Logincard.png"
-          alt="TaskFlow Dashboard Preview"
+          alt={`${APP_NAME} dashboard preview`}
           className="absolute inset-0 w-full h-full object-cover object-center"
         />
 
         {/* Subtle dark gradient overlay at top and bottom for text legibility */}
-        <div className="absolute inset-0 bg-gradient-to-b from-[#0D5A60]/70 via-transparent to-[#0D5A60]/80" />
+        <div className="absolute inset-0 bg-gradient-to-b from-brand-800/70 via-transparent to-brand-800/80" />
 
         {/* Top Label */}
         <div className="absolute top-6 left-6 z-10 flex items-center gap-2.5">
           <svg width="24" height="24" viewBox="0 0 28 28" fill="none">
-            <rect x="0"  y="0"  width="12" height="12" rx="3" fill="#118B95"/>
-            <rect x="16" y="0"  width="12" height="12" rx="3" fill="#2AA7B3" opacity="0.7"/>
-            <rect x="0"  y="16" width="12" height="12" rx="3" fill="#2AA7B3" opacity="0.5"/>
-            <rect x="16" y="16" width="12" height="12" rx="3" fill="#118B95" opacity="0.9"/>
+            <rect x="0"  y="0"  width="12" height="12" rx="3" className="fill-brand-600"/>
+            <rect x="16" y="0"  width="12" height="12" rx="3" className="fill-brand-500" opacity="0.7"/>
+            <rect x="0"  y="16" width="12" height="12" rx="3" className="fill-brand-500" opacity="0.5"/>
+            <rect x="16" y="16" width="12" height="12" rx="3" className="fill-brand-600" opacity="0.9"/>
           </svg>
-          <span className="text-white font-bold text-[15px] tracking-wide drop-shadow-md">TaskFlow Workspace</span>
+          <span className="text-white font-bold text-[15px] tracking-wide drop-shadow-md">{APP_NAME} Workspace</span>
         </div>
       </div>
 
@@ -113,12 +114,12 @@ export default function ForceResetPassword() {
 
           <div className="flex items-center gap-2.5 mb-6 lg:hidden">
             <svg width="22" height="22" viewBox="0 0 28 28" fill="none">
-              <rect x="0"  y="0"  width="12" height="12" rx="3" fill="#118B95"/>
-              <rect x="16" y="0"  width="12" height="12" rx="3" fill="#2AA7B3" opacity="0.7"/>
-              <rect x="0"  y="16" width="12" height="12" rx="3" fill="#2AA7B3" opacity="0.5"/>
-              <rect x="16" y="16" width="12" height="12" rx="3" fill="#118B95" opacity="0.9"/>
+              <rect x="0"  y="0"  width="12" height="12" rx="3" className="fill-brand-600"/>
+              <rect x="16" y="0"  width="12" height="12" rx="3" className="fill-brand-500" opacity="0.7"/>
+              <rect x="0"  y="16" width="12" height="12" rx="3" className="fill-brand-500" opacity="0.5"/>
+              <rect x="16" y="16" width="12" height="12" rx="3" className="fill-brand-600" opacity="0.9"/>
             </svg>
-            <span className="text-[15px] font-semibold text-gray-900 tracking-tight">TaskFlow</span>
+            <span className="text-[15px] font-semibold text-gray-900 tracking-tight">{APP_NAME}</span>
           </div>
 
           <div className="flex items-start gap-2.5 px-3.5 py-3 bg-amber-50 border border-amber-200 rounded-xl text-[13px] text-amber-800 font-medium mb-6 leading-snug">
@@ -130,7 +131,7 @@ export default function ForceResetPassword() {
           </div>
 
           <div className="mb-7">
-            <h2 className="text-[26px] font-bold text-[#0D5A60] dark:text-white tracking-tight leading-tight mb-1.5">
+            <h2 className="text-[26px] font-bold text-brand-800 dark:text-white tracking-tight leading-tight mb-1.5">
               Set your password
             </h2>
             <p className="text-[13.5px] text-gray-500 font-medium">
@@ -172,7 +173,7 @@ export default function ForceResetPassword() {
                 <button
                   type="button"
                   onClick={() => setShowTemporary(!showTemporary)}
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-[#2AA7B3] p-1 rounded transition-colors"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-brand-500 p-1 rounded transition-colors"
                 >
                   {showTemporary ? (
                     <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
@@ -212,7 +213,7 @@ export default function ForceResetPassword() {
                 <button
                   type="button"
                   onClick={() => setShowNew(!showNew)}
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-[#2AA7B3] p-1 rounded transition-colors"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-brand-500 p-1 rounded transition-colors"
                 >
                   {showNew ? (
                     <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
@@ -251,7 +252,7 @@ export default function ForceResetPassword() {
                 <button
                   type="button"
                   onClick={() => setShowConfirm(!showConfirm)}
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-[#2AA7B3] p-1 rounded transition-colors"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-brand-500 p-1 rounded transition-colors"
                 >
                   {showConfirm ? (
                     <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
@@ -286,7 +287,7 @@ export default function ForceResetPassword() {
               className={`relative mt-2 w-full py-[11.5px] text-[14.5px] font-bold text-white rounded-[10px] border-none cursor-pointer tracking-tight transition-all duration-150 disabled:opacity-75 disabled:cursor-not-allowed ${
                 success 
                   ? 'bg-gradient-to-br from-emerald-500 to-emerald-700 shadow-[0_2px_12px_rgba(5,150,105,0.35)]' 
-                  : 'bg-gradient-to-r from-[#118B95] to-[#0D5A60] hover:from-[#0D5A60] hover:to-[#094246] shadow-[0_2px_12px_rgba(17,139,149,0.30)] hover:shadow-[0_4px_20px_rgba(17,139,149,0.40)]'
+                  : 'bg-gradient-to-r from-brand-600 to-brand-800 hover:from-brand-800 hover:to-brand-900 shadow-[0_2px_12px_rgba(17,139,149,0.30)] hover:shadow-[0_4px_20px_rgba(17,139,149,0.40)]'
               }`}
             >
               {isLoading ? (

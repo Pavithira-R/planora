@@ -113,7 +113,7 @@ export default function TaskLabelPicker({ task, onChange }) {
           <button
             type="button"
             onClick={togglePanel}
-            className="text-[11.5px] font-bold text-[#118B95] hover:text-[#0D5A60] cursor-pointer"
+            className="text-[11.5px] font-bold text-brand-600 hover:text-brand-800 cursor-pointer"
           >
             {open ? 'Done' : 'Edit'}
           </button>
@@ -144,7 +144,7 @@ export default function TaskLabelPicker({ task, onChange }) {
                       type="checkbox"
                       checked={checked}
                       onChange={() => toggleLabel(label)}
-                      className="w-3.5 h-3.5 accent-[#118B95] cursor-pointer"
+                      className="w-3.5 h-3.5 accent-brand-600 cursor-pointer"
                       aria-label={`Label ${label.name}`}
                     />
                     <span className="flex-1 min-w-0 cursor-pointer" onClick={() => toggleLabel(label)}>
@@ -171,7 +171,7 @@ export default function TaskLabelPicker({ task, onChange }) {
               maxLength={30}
               onChange={(e) => setNewName(e.target.value)}
               placeholder="New label name..."
-              className="border border-gray-200 rounded-lg px-3 py-1.5 text-[12.5px] focus:outline-none focus:ring-2 focus:ring-[#118B95]"
+              className="border border-gray-200 rounded-lg px-3 py-1.5 text-[12.5px] focus:outline-none focus:ring-2 focus:ring-brand-600"
             />
             <div className="flex items-center gap-1.5">
               {LABEL_COLORS.map((color) => (
@@ -188,7 +188,7 @@ export default function TaskLabelPicker({ task, onChange }) {
             <button
               type="submit"
               disabled={!newName.trim() || busy}
-              className="px-3 py-1.5 bg-[#118B95] hover:bg-[#0D5A60] text-white font-bold text-[12px] rounded-lg cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+              className="px-3 py-1.5 bg-brand-600 hover:bg-brand-800 text-white font-bold text-[12px] rounded-lg cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
             >
               Create & add label
             </button>

@@ -9,7 +9,7 @@ export default defineConfig({
     // the Prisma client is replaced by an in-memory mock in tests/setup.ts.
     env: {
       NODE_ENV: 'test',
-      DATABASE_URL: 'postgresql://test:test@localhost:5432/taskflow_test',
+      DATABASE_URL: 'postgresql://test:test@localhost:5432/planora_test',
       JWT_SECRET: 'test-jwt-secret',
       JWT_REFRESH_SECRET: 'test-jwt-refresh-secret',
     },

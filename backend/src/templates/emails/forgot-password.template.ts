@@ -1,4 +1,5 @@
 import { escapeHtml } from '../../utils/escapeHtml';
+import { APP_NAME } from '../../config/brand';
 
 export const getForgotPasswordEmailTemplate = (name: string, otp: string) => {
   return `
@@ -7,7 +8,7 @@ export const getForgotPasswordEmailTemplate = (name: string, otp: string) => {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Password Reset – TaskFlow</title>
+  <title>Password Reset – ${APP_NAME}</title>
 </head>
 <body style="margin:0;padding:0;background-color:#F0F4F5;font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;">
 
@@ -33,7 +34,7 @@ export const getForgotPasswordEmailTemplate = (name: string, otp: string) => {
                   <td style="width:14px;height:14px;background:#ffffff;border-radius:4px;"></td>
                 </tr>
               </table>
-              <h1 style="color:#ffffff;margin:0 0 8px;font-size:30px;font-weight:800;letter-spacing:-0.5px;">TaskFlow</h1>
+              <h1 style="color:#ffffff;margin:0 0 8px;font-size:30px;font-weight:800;letter-spacing:-0.5px;">${APP_NAME}</h1>
               <p style="color:rgba(255,255,255,0.75);margin:0;font-size:15px;font-weight:500;letter-spacing:0.3px;">Password Reset Request</p>
             </td>
           </tr>
@@ -54,7 +55,7 @@ export const getForgotPasswordEmailTemplate = (name: string, otp: string) => {
 
               <p style="font-size:16px;color:#3F3F46;margin:0 0 8px;"><strong>Hi ${escapeHtml(name)},</strong></p>
               <p style="font-size:15px;line-height:1.7;color:#64748B;margin:0 0 32px;">
-                We received a request to reset the password for your TaskFlow account. Use the 6-digit code below to proceed. This code will expire in <strong style="color:#0D5A60;">10 minutes</strong>.
+                We received a request to reset the password for your ${APP_NAME} account. Use the 6-digit code below to proceed. This code will expire in <strong style="color:#0D5A60;">10 minutes</strong>.
               </p>
 
               <!-- OTP Box -->
@@ -71,7 +72,7 @@ export const getForgotPasswordEmailTemplate = (name: string, otp: string) => {
               </div>
 
               <p style="font-size:13px;color:#94A3B8;line-height:1.6;margin:0;text-align:center;">
-                Do not share this code with anyone. TaskFlow will never ask for your OTP.
+                Do not share this code with anyone. ${APP_NAME} will never ask for your OTP.
               </p>
             </td>
           </tr>
@@ -79,8 +80,8 @@ export const getForgotPasswordEmailTemplate = (name: string, otp: string) => {
           <!-- Footer -->
           <tr>
             <td style="background-color:#F7F8F9;border-top:1px solid #E2E8F0;padding:24px 48px;text-align:center;">
-              <p style="margin:0 0 6px;color:#3F3F46;font-size:13px;font-weight:700;">TaskFlow Workspace</p>
-              <p style="margin:0;color:#94A3B8;font-size:12px;">© ${new Date().getFullYear()} TaskFlow. All rights reserved. · This is an automated message, please do not reply.</p>
+              <p style="margin:0 0 6px;color:#3F3F46;font-size:13px;font-weight:700;">${APP_NAME} Workspace</p>
+              <p style="margin:0;color:#94A3B8;font-size:12px;">© ${new Date().getFullYear()} ${APP_NAME}. All rights reserved. · This is an automated message, please do not reply.</p>
             </td>
           </tr>
 

@@ -13,7 +13,7 @@ export default function SubtaskProgress({ subtasks, className = '' }) {
     <div className={`flex items-center gap-2 ${className}`} title={`Checklist: ${done} of ${total} done`}>
       <div className="flex-1 h-1.5 bg-gray-100 dark:bg-slate-700 rounded-full overflow-hidden">
         <div
-          className={`h-full rounded-full ${complete ? 'bg-emerald-500' : 'bg-[#118B95]'}`}
+          className={`h-full rounded-full ${complete ? 'bg-emerald-500' : 'bg-brand-600'}`}
           style={{ width: `${percent}%` }}
         />
       </div>

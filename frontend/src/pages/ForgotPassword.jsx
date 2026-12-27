@@ -1,15 +1,17 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import api from '../services/api';
+import BrandLogo from '../components/BrandLogo';
+import { APP_NAME } from '../config/brand';
 
 const PrimaryButton = ({ loading, loadingLabel, label, disabled }) => (
   <button
     type="submit"
     disabled={loading || disabled}
     className="w-full py-4 rounded-2xl text-base font-bold text-white transition-all duration-300
-      bg-gradient-to-r from-[#118B95] to-[#0D5A60]
-      hover:from-[#0D5A60] hover:to-[#094246]
-      hover:shadow-xl hover:shadow-[#118B95]/25 hover:-translate-y-0.5
+      bg-gradient-to-r from-brand-600 to-brand-800
+      hover:from-brand-800 hover:to-brand-900
+      hover:shadow-xl hover:shadow-brand-600/25 hover:-translate-y-0.5
       disabled:opacity-70 disabled:cursor-not-allowed disabled:translate-y-0 disabled:shadow-none
       flex items-center justify-center gap-2"
   >
@@ -106,22 +108,22 @@ export default function ForgotPassword() {
     <div className="min-h-screen bg-[#F0F4F5] dark:bg-slate-900 flex items-center justify-center p-4 font-sans relative overflow-hidden transition-colors duration-300">
       
       {/* ── Background Decorations ── */}
-      <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-[#BEE3E6] rounded-full mix-blend-multiply filter blur-[120px] opacity-70 animate-blob" />
-      <div className="absolute top-[20%] right-[-10%] w-[35%] h-[35%] bg-[#93CFD4] rounded-full mix-blend-multiply filter blur-[100px] opacity-60 animate-blob animation-delay-2000" />
-      <div className="absolute bottom-[-10%] left-[20%] w-[30%] h-[30%] bg-[#118B95] rounded-full mix-blend-multiply filter blur-[130px] opacity-30 animate-blob animation-delay-4000" />
+      <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-brand-100 rounded-full mix-blend-multiply filter blur-[120px] opacity-70 animate-blob" />
+      <div className="absolute top-[20%] right-[-10%] w-[35%] h-[35%] bg-brand-200 rounded-full mix-blend-multiply filter blur-[100px] opacity-60 animate-blob animation-delay-2000" />
+      <div className="absolute bottom-[-10%] left-[20%] w-[30%] h-[30%] bg-brand-600 rounded-full mix-blend-multiply filter blur-[130px] opacity-30 animate-blob animation-delay-4000" />
 
-      <div className="w-full max-w-[1100px] bg-white dark:bg-slate-800 rounded-3xl overflow-hidden flex shadow-2xl shadow-[#0D5A60]/10 dark:shadow-black/40 relative z-10 transition-colors duration-300">
+      <div className="w-full max-w-[1100px] bg-white dark:bg-slate-800 rounded-3xl overflow-hidden flex shadow-2xl shadow-brand-800/10 dark:shadow-black/40 relative z-10 transition-colors duration-300">
 
         {/* ══ LEFT SIDE — Image Panel ══════════════════════════════ */}
-        <div className="hidden lg:flex relative w-[52%] flex-shrink-0 bg-[#0D5A60] overflow-hidden" style={{ minHeight: '600px' }}>
+        <div className="hidden lg:flex relative w-[52%] flex-shrink-0 bg-brand-800 overflow-hidden" style={{ minHeight: '600px' }}>
           <img
             src="/Logincard.png"
-            alt="TaskFlow Dashboard Preview"
+            alt={`${APP_NAME} dashboard preview`}
             className="absolute inset-0 w-full h-full object-cover object-center"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#0D5A60]/70 via-transparent to-[#0D5A60]/80" />
+          <div className="absolute inset-0 bg-gradient-to-b from-brand-800/70 via-transparent to-brand-800/80" />
           <div className="absolute top-6 left-6 z-10">
-            <span className="text-white font-bold text-base tracking-wide drop-shadow-md">TaskFlow Workspace</span>
+            <span className="text-white font-bold text-base tracking-wide drop-shadow-md">{APP_NAME} Workspace</span>
           </div>
         </div>
 
@@ -131,26 +133,18 @@ export default function ForgotPassword() {
           {/* Dotted pattern — top right */}
           <div className="absolute top-8 right-8 grid grid-cols-7 gap-[6px] opacity-30 pointer-events-none">
             {Array.from({ length: 35 }).map((_, i) => (
-              <div key={i} className="w-[4px] h-[4px] rounded-full bg-[#118B95]" />
+              <div key={i} className="w-[4px] h-[4px] rounded-full bg-brand-600" />
             ))}
           </div>
 
           {/* Decorative circles */}
-          <div className="absolute bottom-[-60px] right-[-60px] w-44 h-44 rounded-full bg-[#E6F5F6] opacity-60 pointer-events-none" />
-          <div className="absolute top-[38%] right-[-20px] w-14 h-14 rounded-full bg-[#BEE3E6] opacity-40 pointer-events-none" />
+          <div className="absolute bottom-[-60px] right-[-60px] w-44 h-44 rounded-full bg-brand-50 opacity-60 pointer-events-none" />
+          <div className="absolute top-[38%] right-[-20px] w-14 h-14 rounded-full bg-brand-100 opacity-40 pointer-events-none" />
 
           {/* ── Logo + Back to Login ── */}
           <div className="flex items-center justify-between mb-10">
-            <div className="flex items-center gap-3">
-              <div className="grid grid-cols-2 gap-[3px]">
-                <div className="w-4 h-4 rounded-sm bg-[#118B95]" />
-                <div className="w-4 h-4 rounded-sm bg-[#2AA7B3]" />
-                <div className="w-4 h-4 rounded-sm bg-[#2AA7B3]" />
-                <div className="w-4 h-4 rounded-sm bg-[#0D5A60]" />
-              </div>
-              <span className="text-xl font-black text-[#0D5A60] tracking-widest uppercase">TaskFlow</span>
-            </div>
-            <Link to="/login" className="text-sm font-semibold text-gray-400 hover:text-[#118B95] transition-colors">
+            <BrandLogo />
+            <Link to="/login" className="text-sm font-semibold text-gray-400 hover:text-brand-600 transition-colors">
               Back to Login
             </Link>
           </div>
@@ -158,7 +152,7 @@ export default function ForgotPassword() {
           {/* ── Step Progress Dots ── */}
           <div className="flex items-center gap-2 mb-8">
             {[1, 2, 3].map(s => (
-              <div key={s} className={`h-1.5 rounded-full transition-all duration-300 ${s === step ? 'bg-[#118B95] w-8' : s < step ? 'bg-[#2AA7B3] w-4' : 'bg-gray-200 w-4'}`} />
+              <div key={s} className={`h-1.5 rounded-full transition-all duration-300 ${s === step ? 'bg-brand-600 w-8' : s < step ? 'bg-brand-500 w-4' : 'bg-gray-200 w-4'}`} />
             ))}
           </div>
 
@@ -195,7 +189,7 @@ export default function ForgotPassword() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   required
-                  className="w-full pl-12 pr-4 py-4 border border-gray-200 dark:border-slate-700 rounded-2xl text-sm text-gray-800 dark:text-white font-medium bg-gray-50 dark:bg-slate-900/50 focus:outline-none focus:bg-white dark:focus:bg-slate-900 focus:border-[#118B95] focus:ring-2 focus:ring-[#118B95]/10 transition-all placeholder:text-gray-300 dark:placeholder:text-slate-500"
+                  className="w-full pl-12 pr-4 py-4 border border-gray-200 dark:border-slate-700 rounded-2xl text-sm text-gray-800 dark:text-white font-medium bg-gray-50 dark:bg-slate-900/50 focus:outline-none focus:bg-white dark:focus:bg-slate-900 focus:border-brand-600 focus:ring-2 focus:ring-brand-600/10 transition-all placeholder:text-gray-300 dark:placeholder:text-slate-500"
                 />
               </div>
               <PrimaryButton loading={isLoading} loadingLabel="Sending..." label="Send Verification Code" />
@@ -218,7 +212,7 @@ export default function ForgotPassword() {
                   onChange={(e) => setOtp(e.target.value.replace(/[^0-9]/g, ''))}
                   maxLength={6}
                   required
-                  className="w-full pl-12 pr-4 py-4 border border-gray-200 dark:border-slate-700 rounded-2xl text-sm text-gray-800 dark:text-white font-medium bg-gray-50 dark:bg-slate-900/50 focus:outline-none focus:bg-white dark:focus:bg-slate-900 focus:border-[#118B95] focus:ring-2 focus:ring-[#118B95]/10 transition-all text-center tracking-[0.5em] placeholder:tracking-normal placeholder:text-gray-300 dark:placeholder:text-slate-500"
+                  className="w-full pl-12 pr-4 py-4 border border-gray-200 dark:border-slate-700 rounded-2xl text-sm text-gray-800 dark:text-white font-medium bg-gray-50 dark:bg-slate-900/50 focus:outline-none focus:bg-white dark:focus:bg-slate-900 focus:border-brand-600 focus:ring-2 focus:ring-brand-600/10 transition-all text-center tracking-[0.5em] placeholder:tracking-normal placeholder:text-gray-300 dark:placeholder:text-slate-500"
                 />
               </div>
               <PrimaryButton loading={isLoading} loadingLabel="Verifying..." label="Verify Code" disabled={otp.length !== 6} />
@@ -227,7 +221,7 @@ export default function ForgotPassword() {
                   type="button"
                   onClick={handleSendOTP}
                   disabled={isLoading}
-                  className="text-sm font-semibold text-gray-400 hover:text-[#118B95] transition-colors cursor-pointer"
+                  className="text-sm font-semibold text-gray-400 hover:text-brand-600 transition-colors cursor-pointer"
                 >
                   Resend Code
                 </button>
@@ -250,12 +244,12 @@ export default function ForgotPassword() {
                   value={newPassword}
                   onChange={(e) => setNewPassword(e.target.value)}
                   required
-                  className="w-full pl-12 pr-12 py-4 border border-gray-200 dark:border-slate-700 rounded-2xl text-sm text-gray-800 dark:text-white font-medium bg-gray-50 dark:bg-slate-900/50 focus:outline-none focus:bg-white dark:focus:bg-slate-900 focus:border-[#118B95] focus:ring-2 focus:ring-[#118B95]/10 transition-all placeholder:text-gray-300 dark:placeholder:text-slate-500"
+                  className="w-full pl-12 pr-12 py-4 border border-gray-200 dark:border-slate-700 rounded-2xl text-sm text-gray-800 dark:text-white font-medium bg-gray-50 dark:bg-slate-900/50 focus:outline-none focus:bg-white dark:focus:bg-slate-900 focus:border-brand-600 focus:ring-2 focus:ring-brand-600/10 transition-all placeholder:text-gray-300 dark:placeholder:text-slate-500"
                 />
                 <button
                   type="button"
                   onClick={() => setShowNewPassword(!showNewPassword)}
-                  className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-[#118B95] transition-colors cursor-pointer"
+                  className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-brand-600 transition-colors cursor-pointer"
                 >
                   {showNewPassword ? (
                     <svg className="w-[18px] h-[18px]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -281,12 +275,12 @@ export default function ForgotPassword() {
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
                   required
-                  className="w-full pl-12 pr-12 py-4 border border-gray-200 dark:border-slate-700 rounded-2xl text-sm text-gray-800 dark:text-white font-medium bg-gray-50 dark:bg-slate-900/50 focus:outline-none focus:bg-white dark:focus:bg-slate-900 focus:border-[#118B95] focus:ring-2 focus:ring-[#118B95]/10 transition-all placeholder:text-gray-300 dark:placeholder:text-slate-500"
+                  className="w-full pl-12 pr-12 py-4 border border-gray-200 dark:border-slate-700 rounded-2xl text-sm text-gray-800 dark:text-white font-medium bg-gray-50 dark:bg-slate-900/50 focus:outline-none focus:bg-white dark:focus:bg-slate-900 focus:border-brand-600 focus:ring-2 focus:ring-brand-600/10 transition-all placeholder:text-gray-300 dark:placeholder:text-slate-500"
                 />
                 <button
                   type="button"
                   onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                  className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-[#118B95] transition-colors cursor-pointer"
+                  className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-brand-600 transition-colors cursor-pointer"
                 >
                   {showConfirmPassword ? (
                     <svg className="w-[18px] h-[18px]" fill="none" viewBox="0 0 24 24" stroke="currentColor">

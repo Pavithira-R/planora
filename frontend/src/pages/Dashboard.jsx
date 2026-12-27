@@ -140,7 +140,7 @@ export default function Dashboard() {
             <div className="flex gap-3">
               <button 
                 onClick={() => navigate('/admin/users')}
-                className="bg-[#118B95] hover:bg-[#0D5A60] text-white px-4 py-2 rounded-xl text-sm font-semibold transition-colors shadow-sm"
+                className="bg-brand-600 hover:bg-brand-800 text-white px-4 py-2 rounded-xl text-sm font-semibold transition-colors shadow-sm"
               >
                 Manage Users
               </button>
@@ -153,7 +153,7 @@ export default function Dashboard() {
               loading={loading}
               title="Total System Users" 
               value={adminMetrics.totalUsers}
-              color="bg-[#E6F5F6] text-[#118B95]"
+              color="bg-brand-50 text-brand-600"
               icon={<svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" /></svg>}
             />
             <MetricCard
@@ -167,7 +167,7 @@ export default function Dashboard() {
               loading={loading}
               title="Total Workspaces" 
               value={adminMetrics.totalProjects}
-              color="bg-[#E6F5F6] text-[#2AA7B3]"
+              color="bg-brand-50 text-brand-500"
               icon={<svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z" /></svg>}
             />
           </div>
@@ -176,7 +176,7 @@ export default function Dashboard() {
           <div className="bg-white dark:bg-slate-800 rounded-2xl border border-gray-100 dark:border-slate-700 shadow-sm p-6 transition-colors duration-200">
             <div className="flex justify-between items-center mb-6">
               <h2 className="text-lg font-bold text-gray-900 dark:text-white">Recently Added Users</h2>
-              <button onClick={() => navigate('/admin/users')} className="text-sm font-semibold text-[#118B95] hover:text-[#0D5A60] dark:text-[#2AA7B3] dark:hover:text-white">View All Users</button>
+              <button onClick={() => navigate('/admin/users')} className="text-sm font-semibold text-brand-600 hover:text-brand-800 dark:text-brand-500 dark:hover:text-white">View All Users</button>
             </div>
             
             {loading ? (
@@ -188,11 +188,11 @@ export default function Dashboard() {
                 {adminMetrics.recentUsers.map((u, i) => (
                   <div key={u.id || i} className="flex items-center justify-between p-4 rounded-xl border border-gray-100 hover:border-gray-200 transition-colors cursor-pointer group">
                     <div className="flex items-center gap-4">
-                      <div className="w-10 h-10 rounded-full bg-[#E6F5F6] flex items-center justify-center text-sm font-bold text-[#118B95]">
+                      <div className="w-10 h-10 rounded-full bg-brand-50 flex items-center justify-center text-sm font-bold text-brand-600">
                         {u.name?.charAt(0).toUpperCase() || 'U'}
                       </div>
                       <div>
-                        <h4 className="text-sm font-bold text-gray-900 group-hover:text-[#118B95] transition-colors">{u.name}</h4>
+                        <h4 className="text-sm font-bold text-gray-900 group-hover:text-brand-600 transition-colors">{u.name}</h4>
                         <p className="text-xs text-gray-500 mt-0.5">{u.email}</p>
                       </div>
                     </div>
@@ -232,7 +232,7 @@ export default function Dashboard() {
             {user?.role !== 'COLLABORATOR' && (
               <button 
                 onClick={() => navigate('/tasks/create')}
-                className="bg-[#118B95] hover:bg-[#0D5A60] text-white px-4 py-2 rounded-xl text-sm font-semibold transition-colors shadow-sm"
+                className="bg-brand-600 hover:bg-brand-800 text-white px-4 py-2 rounded-xl text-sm font-semibold transition-colors shadow-sm"
               >
                 Create Task
               </button>
@@ -246,14 +246,14 @@ export default function Dashboard() {
             loading={loading}
             title="Total Projects" 
             value={metrics.totalProjects}
-            color="bg-[#E6F5F6] text-[#118B95]"
+            color="bg-brand-50 text-brand-600"
             icon={<svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z" /></svg>}
           />
           <MetricCard
             loading={loading}
             title="Active Tasks" 
             value={metrics.activeTasks}
-            color="bg-[#E6F5F6] text-[#2AA7B3]"
+            color="bg-brand-50 text-brand-500"
             icon={<svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 002-2h2a2 2 0 002 2m-6 9l2 2 4-4" /></svg>}
           />
           <MetricCard
@@ -305,10 +305,10 @@ export default function Dashboard() {
                     <div key={i} className="w-full flex justify-center group flex-col items-center gap-1">
                       <span className="text-xs text-gray-500 font-bold opacity-0 group-hover:opacity-100 transition-opacity">{data[i]}</span>
                       <div 
-                        className="w-full max-w-[40px] bg-[#BEE3E6] rounded-t-md relative overflow-hidden transition-all group-hover:bg-[#93CFD4]" 
+                        className="w-full max-w-[40px] bg-brand-100 rounded-t-md relative overflow-hidden transition-all group-hover:bg-brand-200" 
                         style={{ height: `${Math.max(h, 2)}%` }}
                       >
-                        <div className="absolute bottom-0 left-0 right-0 bg-[#118B95]" style={{ height: `100%` }}></div>
+                        <div className="absolute bottom-0 left-0 right-0 bg-brand-600" style={{ height: `100%` }}></div>
                       </div>
                     </div>
                   ));
@@ -339,7 +339,7 @@ export default function Dashboard() {
                           strokeWidth="4"
                         />
                         <path
-                          className="text-[#118B95]"
+                          className="text-brand-600"
                           strokeDasharray={`${completedPct}, 100`}
                           d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
                           fill="none"
@@ -348,7 +348,7 @@ export default function Dashboard() {
                           strokeLinecap="round"
                         />
                         <path
-                          className="text-[#118B95]"
+                          className="text-brand-600"
                           strokeDasharray={`${inProgressPct}, 100`}
                           strokeDashoffset={`-${completedPct}`}
                           d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
@@ -368,11 +368,11 @@ export default function Dashboard() {
               </div>
               <div className="mt-8 w-full space-y-3">
                 <div className="flex items-center justify-between text-sm">
-                  <div className="flex items-center gap-2"><div className="w-3 h-3 rounded-full bg-[#118B95]"></div><span className="text-gray-600 dark:text-slate-300 font-medium">Done</span></div>
+                  <div className="flex items-center gap-2"><div className="w-3 h-3 rounded-full bg-brand-600"></div><span className="text-gray-600 dark:text-slate-300 font-medium">Done</span></div>
                   <span className="font-bold text-gray-900 dark:text-white">{metrics.totalTasks > 0 ? Math.round((metrics.completedTasks / metrics.totalTasks) * 100) : 0}%</span>
                 </div>
                 <div className="flex items-center justify-between text-sm">
-                  <div className="flex items-center gap-2"><div className="w-3 h-3 rounded-full bg-[#2AA7B3]"></div><span className="text-gray-600 dark:text-slate-300 font-medium">In Progress</span></div>
+                  <div className="flex items-center gap-2"><div className="w-3 h-3 rounded-full bg-brand-500"></div><span className="text-gray-600 dark:text-slate-300 font-medium">In Progress</span></div>
                   <span className="font-bold text-gray-900 dark:text-white">{metrics.totalTasks > 0 ? Math.round((metrics.inProgressTasks / metrics.totalTasks) * 100) : 0}%</span>
                 </div>
                 <div className="flex items-center justify-between text-sm">
@@ -391,7 +391,7 @@ export default function Dashboard() {
           <div className="bg-white dark:bg-slate-800 rounded-2xl border border-gray-100 dark:border-slate-700 shadow-sm p-6 transition-colors duration-200">
             <div className="flex justify-between items-center mb-6">
               <h2 className="text-lg font-bold text-gray-900 dark:text-white">Recent Tasks</h2>
-              <button onClick={() => navigate('/tasks')} className="text-sm font-semibold text-[#118B95] hover:text-[#0D5A60] dark:text-[#2AA7B3] dark:hover:text-white cursor-pointer">View All</button>
+              <button onClick={() => navigate('/tasks')} className="text-sm font-semibold text-brand-600 hover:text-brand-800 dark:text-brand-500 dark:hover:text-white cursor-pointer">View All</button>
             </div>
             <div className="space-y-6">
               {metrics.recentTasks?.length === 0 ? (
@@ -404,7 +404,7 @@ export default function Dashboard() {
                   return (
                     <div key={i} className="flex gap-4">
                       <div className="relative">
-                        <div className="w-8 h-8 rounded-full bg-[#E6F5F6] flex items-center justify-center text-xs font-bold text-[#118B95] z-10 relative border-2 border-white dark:border-slate-800">
+                        <div className="w-8 h-8 rounded-full bg-brand-50 flex items-center justify-center text-xs font-bold text-brand-600 z-10 relative border-2 border-white dark:border-slate-800">
                           {task.creator?.name?.charAt(0).toUpperCase() || 'U'}
                         </div>
                         {i !== metrics.recentTasks.length - 1 && <div className="absolute top-8 bottom-[-24px] left-1/2 w-px bg-gray-100 dark:bg-slate-700 -translate-x-1/2"></div>}
@@ -426,7 +426,7 @@ export default function Dashboard() {
           <div className="bg-white dark:bg-slate-800 rounded-2xl border border-gray-100 dark:border-slate-700 shadow-sm p-6 transition-colors duration-200">
             <div className="flex justify-between items-center mb-6">
               <h2 className="text-lg font-bold text-gray-900 dark:text-white">Upcoming Deadlines</h2>
-              <button onClick={() => navigate('/calendar')} className="text-sm font-semibold text-[#118B95] hover:text-[#0D5A60] dark:text-[#2AA7B3] dark:hover:text-white cursor-pointer">View Calendar</button>
+              <button onClick={() => navigate('/calendar')} className="text-sm font-semibold text-brand-600 hover:text-brand-800 dark:text-brand-500 dark:hover:text-white cursor-pointer">View Calendar</button>
             </div>
             <div className="space-y-4">
               {metrics.upcomingDeadlines?.length === 0 ? (
@@ -437,7 +437,7 @@ export default function Dashboard() {
                     <div className="flex items-center gap-4">
                       <div className="w-2 h-2 rounded-full bg-rose-500"></div>
                       <div>
-                        <h4 className="text-sm font-bold text-gray-900 dark:text-white group-hover:text-[#118B95] dark:group-hover:text-[#2AA7B3] transition-colors">{task.title}</h4>
+                        <h4 className="text-sm font-bold text-gray-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-brand-500 transition-colors">{task.title}</h4>
                         <p className="text-xs text-gray-500 dark:text-slate-400 mt-0.5">{task.project?.name || 'No Project'}</p>
                       </div>
                     </div>

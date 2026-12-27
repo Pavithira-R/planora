@@ -1,4 +1,5 @@
 import { escapeHtml } from '../../utils/escapeHtml';
+import { APP_NAME } from '../../config/brand';
 
 export const getActivationEmailTemplate = (
   name: string,
@@ -10,7 +11,7 @@ export const getActivationEmailTemplate = (
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Account Activated – TaskFlow</title>
+  <title>Account Activated – ${APP_NAME}</title>
 </head>
 <body style="margin:0;padding:0;background-color:#F0F4F5;font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;">
   <table width="100%" cellpadding="0" cellspacing="0" style="background-color:#F0F4F5;padding:40px 20px;">
@@ -33,7 +34,7 @@ export const getActivationEmailTemplate = (
                   <td style="width:14px;height:14px;background:#ffffff;border-radius:4px;"></td>
                 </tr>
               </table>
-              <h1 style="color:#ffffff;margin:0 0 8px;font-size:30px;font-weight:800;letter-spacing:-0.5px;">TaskFlow</h1>
+              <h1 style="color:#ffffff;margin:0 0 8px;font-size:30px;font-weight:800;letter-spacing:-0.5px;">${APP_NAME}</h1>
               <p style="color:rgba(255,255,255,0.75);margin:0;font-size:15px;font-weight:500;letter-spacing:0.3px;">Account Status Update</p>
             </td>
           </tr>
@@ -50,7 +51,7 @@ export const getActivationEmailTemplate = (
               
               <p style="font-size:16px;color:#3F3F46;margin:0 0 8px;"><strong>Hello ${escapeHtml(name)},</strong></p>
               <p style="font-size:15px;line-height:1.7;color:#64748B;margin:0 0 24px;">
-                Great news! Your TaskFlow account has been activated by an Administrator. You can now access all your workspaces and projects again.
+                Great news! Your ${APP_NAME} account has been activated by an Administrator. You can now access all your workspaces and projects again.
               </p>
 
               <!-- Info Box -->
@@ -63,7 +64,7 @@ export const getActivationEmailTemplate = (
               <!-- Action Button -->
               <div style="text-align:center;margin-bottom:16px;">
                 <a href="${loginUrl}" style="display:inline-block;background:linear-gradient(135deg,#10B981 0%,#059669 100%);color:#ffffff;padding:16px 32px;text-decoration:none;border-radius:12px;font-weight:700;font-size:16px;box-shadow:0 4px 12px rgba(16,185,129,0.3);">
-                  Log In to TaskFlow
+                  Log In to ${APP_NAME}
                 </a>
               </div>
             </td>
@@ -71,8 +72,8 @@ export const getActivationEmailTemplate = (
           <!-- Footer -->
           <tr>
             <td style="background-color:#F7F8F9;border-top:1px solid #E2E8F0;padding:24px 48px;text-align:center;">
-              <p style="margin:0 0 6px;color:#3F3F46;font-size:13px;font-weight:700;">TaskFlow Workspace</p>
-              <p style="margin:0;color:#94A3B8;font-size:12px;">© ${new Date().getFullYear()} TaskFlow. All rights reserved. · This is an automated message, please do not reply.</p>
+              <p style="margin:0 0 6px;color:#3F3F46;font-size:13px;font-weight:700;">${APP_NAME} Workspace</p>
+              <p style="margin:0;color:#94A3B8;font-size:12px;">© ${new Date().getFullYear()} ${APP_NAME}. All rights reserved. · This is an automated message, please do not reply.</p>
             </td>
           </tr>
         </table>

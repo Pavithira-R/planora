@@ -170,7 +170,7 @@ export default function ProjectDetails() {
           </p>
           <button
             onClick={() => navigate('/projects')}
-            className="px-6 py-2.5 bg-[#118B95] hover:bg-[#0D5A60] text-white font-bold rounded-xl transition-all"
+            className="px-6 py-2.5 bg-brand-600 hover:bg-brand-800 text-white font-bold rounded-xl transition-all"
           >
             Return to Workspaces
           </button>
@@ -196,7 +196,7 @@ export default function ProjectDetails() {
           <div>
             <button 
               onClick={() => navigate('/projects')}
-              className="text-[13px] font-bold text-[#118B95] hover:text-indigo-800 mb-1 flex items-center gap-1 cursor-pointer"
+              className="text-[13px] font-bold text-brand-600 hover:text-indigo-800 mb-1 flex items-center gap-1 cursor-pointer"
             >
               ← Back to workspaces
             </button>
@@ -209,7 +209,7 @@ export default function ProjectDetails() {
                   type="date"
                   value={project.endDate ? project.endDate.split('T')[0] : ''}
                   onChange={handleUpdateDeadline}
-                  className="border border-gray-200 rounded-md px-2 py-1 text-[12px] text-indigo-900 font-semibold focus:outline-none focus:ring-1 focus:ring-[#118B95] cursor-pointer"
+                  className="border border-gray-200 rounded-md px-2 py-1 text-[12px] text-indigo-900 font-semibold focus:outline-none focus:ring-1 focus:ring-brand-600 cursor-pointer"
                 />
               ) : (
                 <span className="text-[13px] font-semibold text-indigo-900">
@@ -223,7 +223,7 @@ export default function ProjectDetails() {
             {canCreateTask && (
               <button
                 onClick={() => navigate(`/tasks/create?projectId=${project.id}`)}
-                className="px-4.5 py-2.5 bg-[#118B95] hover:bg-[#0D5A60] text-white font-bold text-[13.5px] rounded-xl cursor-pointer shadow-sm transition-all"
+                className="px-4.5 py-2.5 bg-brand-600 hover:bg-brand-800 text-white font-bold text-[13.5px] rounded-xl cursor-pointer shadow-sm transition-all"
               >
                 + Create Task
               </button>
@@ -242,8 +242,8 @@ export default function ProjectDetails() {
               <span className="text-emerald-700 font-bold text-[11px] uppercase tracking-wider block">Completed</span>
               <p className="text-[24px] font-extrabold text-emerald-800 mt-1">{analytics.completedTasks}</p>
             </div>
-            <div className="bg-[#E6F5F6]/50 p-4 rounded-xl border border-indigo-100/50 text-center">
-              <span className="text-[#0D5A60] font-bold text-[11px] uppercase tracking-wider block">In Progress</span>
+            <div className="bg-brand-50/50 p-4 rounded-xl border border-indigo-100/50 text-center">
+              <span className="text-brand-800 font-bold text-[11px] uppercase tracking-wider block">In Progress</span>
               <p className="text-[24px] font-extrabold text-indigo-800 mt-1">{analytics.inProgressTasks}</p>
             </div>
             <div className="bg-amber-50/50 p-4 rounded-xl border border-amber-100/50 text-center">
@@ -254,7 +254,7 @@ export default function ProjectDetails() {
               <span className="text-rose-700 font-bold text-[11px] uppercase tracking-wider block">Overdue ⚠️</span>
               <p className="text-[24px] font-extrabold text-rose-800 mt-1">{analytics.overdueTasks}</p>
             </div>
-            <div className="bg-[#118B95] p-4 rounded-xl text-center text-white">
+            <div className="bg-brand-600 p-4 rounded-xl text-center text-white">
               <span className="text-indigo-200 font-bold text-[11px] uppercase tracking-wider block">Completed %</span>
               <p className="text-[24px] font-extrabold mt-1">{analytics.completionPercentage}%</p>
             </div>
@@ -302,7 +302,7 @@ export default function ProjectDetails() {
                           task.status === 'COMPLETED'
                             ? 'bg-emerald-50 text-emerald-700'
                             : task.status === 'IN_PROGRESS'
-                            ? 'bg-[#E6F5F6] text-[#0D5A60]'
+                            ? 'bg-brand-50 text-brand-800'
                             : 'bg-gray-100 text-gray-600'
                         }`}>
                           {task.status}
@@ -313,7 +313,7 @@ export default function ProjectDetails() {
                           task.priority === 'HIGH'
                             ? 'text-rose-600'
                             : task.priority === 'MEDIUM'
-                            ? 'text-[#118B95]'
+                            ? 'text-brand-600'
                             : 'text-gray-500'
                         }`}>
                           {task.priority}
@@ -350,19 +350,19 @@ export default function ProjectDetails() {
             <div className="bg-white border border-gray-100 rounded-2xl shadow-sm p-6 flex flex-col gap-4">
               <div className="border-b border-gray-50 pb-3 flex justify-between items-center">
                 <h3 className="text-[15px] font-bold text-indigo-950">Project Members</h3>
-                <span className="text-[12px] text-[#118B95] font-bold">({activeMembers.length})</span>
+                <span className="text-[12px] text-brand-600 font-bold">({activeMembers.length})</span>
               </div>
 
               <div className="flex flex-col gap-3">
                 {activeMembers.map((m) => (
                   <div key={m.id} className="flex justify-between items-center gap-3">
                     <div className="flex items-center gap-2 min-w-0">
-                      <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-indigo-500/20 to-violet-500/20 text-[#0D5A60] font-bold text-[12px] flex items-center justify-center flex-shrink-0">
+                      <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-indigo-500/20 to-violet-500/20 text-brand-800 font-bold text-[12px] flex items-center justify-center flex-shrink-0">
                         {(m.user?.name?.charAt(0) || 'U').toUpperCase()}
                       </div>
                       <div className="min-w-0">
                         <p className="text-[13px] font-bold text-indigo-950 truncate leading-snug">{m.user?.name}</p>
-                        <span className="text-[10px] text-[#2AA7B3] font-bold uppercase tracking-wider block">
+                        <span className="text-[10px] text-brand-500 font-bold uppercase tracking-wider block">
                           {m.role}
                         </span>
                       </div>
@@ -412,7 +412,7 @@ export default function ProjectDetails() {
                             placeholder="Search name or email..."
                             value={dropdownSearch}
                             onChange={(e) => setDropdownSearch(e.target.value)}
-                            className="w-full border border-gray-200 rounded-lg px-3 py-1.5 text-[12px] focus:outline-none focus:ring-2 focus:ring-[#118B95] bg-white"
+                            className="w-full border border-gray-200 rounded-lg px-3 py-1.5 text-[12px] focus:outline-none focus:ring-2 focus:ring-brand-600 bg-white"
                           />
                         </div>
                         <div className="max-h-48 overflow-y-auto">
@@ -436,7 +436,7 @@ export default function ProjectDetails() {
                                       setIsDropdownOpen(false);
                                       setDropdownSearch('');
                                     }}
-                                    className="px-3 py-2 hover:bg-[#E6F5F6] cursor-pointer border-b border-gray-50 last:border-0"
+                                    className="px-3 py-2 hover:bg-brand-50 cursor-pointer border-b border-gray-50 last:border-0"
                                   >
                                     <div className="font-bold text-indigo-950 text-[13px]">{u.name}</div>
                                     <div className="text-[11px] text-gray-500">{u.email}</div>
@@ -455,7 +455,7 @@ export default function ProjectDetails() {
 
                   <button
                     type="submit"
-                    className="w-full py-2 bg-[#118B95] hover:bg-[#0D5A60] text-white rounded-xl text-[12px] font-bold cursor-pointer mt-1"
+                    className="w-full py-2 bg-brand-600 hover:bg-brand-800 text-white rounded-xl text-[12px] font-bold cursor-pointer mt-1"
                   >
                     + Add to Workspace
                   </button>

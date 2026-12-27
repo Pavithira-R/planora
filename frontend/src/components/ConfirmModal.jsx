@@ -27,7 +27,7 @@ export default function ConfirmModal({ isOpen, title, message, onConfirm, onCanc
             className={`px-4 py-2 text-[13px] font-bold text-white rounded-xl shadow-sm hover:shadow-md transition-all ${
               isDestructive 
                 ? 'bg-red-500 hover:bg-red-600' 
-                : 'bg-[#118B95] hover:bg-indigo-800'
+                : 'bg-brand-600 hover:bg-indigo-800'
             }`}
           >
             {confirmText}

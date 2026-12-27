@@ -6,9 +6,9 @@
 
 /* ── Global base ────────────────────────────────────────────────── */
 :root {
-  --color-primary: #118B95;
-  --color-secondary: #2AA7B3;
-  --color-sidebar-bg: #0D5A60;
+  --color-primary: var(--color-brand-600);
+  --color-secondary: var(--color-brand-500);
+  --color-sidebar-bg: var(--color-brand-800);
   --color-main-bg: #F7F8F9;
   --color-card-bg: #FFFFFF;
   --color-border: #E2E8F0;
@@ -20,7 +20,7 @@
   --color-review: #8B5CF6;
   
   --color-status-todo: #94A3B8;
-  --color-status-progress: #118B95;
+  --color-status-progress: var(--color-brand-600);
   --color-status-review: #8B5CF6;
   --color-status-completed: #22C55E;
   --color-status-blocked: #EF4444;
@@ -30,29 +30,44 @@
 @theme {
   --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   
-  --color-blue-50: #E6F5F6;
-  --color-blue-100: #BEE3E6;
-  --color-blue-200: #93CFD4;
-  --color-blue-300: #66BBC2;
-  --color-blue-400: #3DB0B8;
-  --color-blue-500: #2AA7B3;
-  --color-blue-600: #118B95;
-  --color-blue-700: #0E7780;
-  --color-blue-800: #0D5A60;
-  --color-blue-900: #094246;
-  --color-blue-950: #052D30;
+  /* Planora brand colours (teal). Change them here to restyle the whole app;
+     use them as Tailwind classes such as bg-brand-600 or text-brand-800. */
+  --color-brand-50: #E6F5F6;
+  --color-brand-100: #BEE3E6;
+  --color-brand-200: #93CFD4;
+  --color-brand-300: #66BBC2;
+  --color-brand-400: #3DB0B8;
+  --color-brand-500: #2AA7B3;
+  --color-brand-600: #118B95;
+  --color-brand-700: #0E7780;
+  --color-brand-800: #0D5A60;
+  --color-brand-900: #094246;
+  --color-brand-950: #052D30;
+
+  /* Tailwind's blue classes also show the brand colours */
+  --color-blue-50: var(--color-brand-50);
+  --color-blue-100: var(--color-brand-100);
+  --color-blue-200: var(--color-brand-200);
+  --color-blue-300: var(--color-brand-300);
+  --color-blue-400: var(--color-brand-400);
+  --color-blue-500: var(--color-brand-500);
+  --color-blue-600: var(--color-brand-600);
+  --color-blue-700: var(--color-brand-700);
+  --color-blue-800: var(--color-brand-800);
+  --color-blue-900: var(--color-brand-900);
+  --color-blue-950: var(--color-brand-950);
   
   /* Tint slate to match our teal brand for dark mode cohesion */
   --color-slate-50: #F3FAFB;
-  --color-slate-100: #E6F5F6;
-  --color-slate-200: #BEE3E6;
-  --color-slate-300: #93CFD4;
-  --color-slate-400: #66BBC2;
-  --color-slate-500: #3DB0B8;
-  --color-slate-600: #118B95;
-  --color-slate-700: #0D5A60;
-  --color-slate-800: #094246;
-  --color-slate-900: #052D30;
+  --color-slate-100: var(--color-brand-50);
+  --color-slate-200: var(--color-brand-100);
+  --color-slate-300: var(--color-brand-200);
+  --color-slate-400: var(--color-brand-300);
+  --color-slate-500: var(--color-brand-400);
+  --color-slate-600: var(--color-brand-600);
+  --color-slate-700: var(--color-brand-800);
+  --color-slate-800: var(--color-brand-900);
+  --color-slate-900: var(--color-brand-950);
   --color-slate-950: #031C1E;
 }
 
@@ -138,8 +153,8 @@ html {
 /* ── Scrollbar ──────────────────────────────────────────────────── */
 ::-webkit-scrollbar        { width: 6px; height: 6px; }
 ::-webkit-scrollbar-track  { background: transparent; }
-::-webkit-scrollbar-thumb  { background: #93CFD4; border-radius: 9999px; }
-::-webkit-scrollbar-thumb:hover { background: #118B95; }
+::-webkit-scrollbar-thumb  { background: var(--color-brand-200); border-radius: 9999px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-brand-600); }
 
 /* ── Line clamp utilities ───────────────────────────────────────── */
 .line-clamp-2 {

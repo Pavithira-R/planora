@@ -12,7 +12,7 @@ const InputField = ({ label, icon, type = 'text', ...props }) => {
       <label className="block text-xs font-bold text-[#3F3F46]/60 dark:text-slate-400 uppercase tracking-widest mb-2">{label}</label>
       <div className="relative">
         {icon && (
-          <div className="absolute left-4 top-1/2 -translate-y-1/2 text-[#118B95]/60 pointer-events-none">
+          <div className="absolute left-4 top-1/2 -translate-y-1/2 text-brand-600/60 pointer-events-none">
             {icon}
           </div>
         )}
@@ -20,14 +20,14 @@ const InputField = ({ label, icon, type = 'text', ...props }) => {
           type={inputType}
           {...props}
           className={`w-full ${icon ? 'pl-11' : 'pl-4'} ${isPassword ? 'pr-12' : 'pr-4'} py-3 bg-[#F7F8F9] dark:bg-slate-900/50 border-2 border-transparent dark:border-slate-700 rounded-2xl text-sm text-[#3F3F46] dark:text-white font-medium placeholder:text-gray-300 dark:placeholder:text-slate-500 transition-all duration-200 outline-none
-            focus:border-[#118B95] focus:bg-white dark:focus:bg-slate-800 focus:shadow-[0_0_0_4px_rgba(17,139,149,0.08)]
+            focus:border-brand-600 focus:bg-white dark:focus:bg-slate-800 focus:shadow-[0_0_0_4px_rgba(17,139,149,0.08)]
             disabled:bg-gray-100 dark:disabled:bg-slate-800 disabled:text-gray-400 dark:disabled:text-slate-500 disabled:cursor-not-allowed`}
         />
         {isPassword && (
           <button
             type="button"
             onClick={() => setShow(!show)}
-            className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-[#118B95] transition-colors cursor-pointer"
+            className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-brand-600 transition-colors cursor-pointer"
           >
             {show ? (
               <svg className="w-[18px] h-[18px]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -51,10 +51,10 @@ const SpinnerButton = ({ saving, label, savingLabel, disabled }) => (
     type="submit"
     disabled={saving || disabled}
     className="w-full py-3.5 rounded-2xl text-sm font-bold text-white transition-all duration-300 flex items-center justify-center gap-2.5 cursor-pointer
-      bg-gradient-to-r from-[#118B95] to-[#0D5A60]
-      hover:from-[#0D5A60] hover:to-[#094246]
-      hover:shadow-lg hover:shadow-[#118B95]/25 hover:-translate-y-0.5
-      disabled:from-[#93CFD4] disabled:to-[#93CFD4] disabled:cursor-not-allowed disabled:translate-y-0 disabled:shadow-none"
+      bg-gradient-to-r from-brand-600 to-brand-800
+      hover:from-brand-800 hover:to-brand-900
+      hover:shadow-lg hover:shadow-brand-600/25 hover:-translate-y-0.5
+      disabled:from-brand-200 disabled:to-brand-200 disabled:cursor-not-allowed disabled:translate-y-0 disabled:shadow-none"
   >
     {saving ? (
       <>
@@ -135,7 +135,7 @@ export default function Settings() {
         {/* ── Profile Banner ─────────────────────────────────────── */}
         <div className="relative mb-8 rounded-3xl overflow-hidden">
           {/* Background gradient */}
-          <div className="h-36 bg-gradient-to-r from-[#0D5A60] via-[#118B95] to-[#2AA7B3] relative">
+          <div className="h-36 bg-gradient-to-r from-brand-800 via-brand-600 to-brand-500 relative">
             {/* Decorative circles */}
             <div className="absolute top-[-40px] right-[-40px] w-48 h-48 rounded-full bg-white/5" />
             <div className="absolute bottom-[-60px] right-[15%] w-36 h-36 rounded-full bg-white/5" />
@@ -151,17 +151,17 @@ export default function Settings() {
           {/* Avatar + Name Row */}
           <div className="bg-white dark:bg-slate-800 px-8 pb-5 pt-0 flex items-end gap-5 transition-colors duration-200">
             <div className="relative -mt-10 shrink-0">
-              <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-[#0D5A60] to-[#2AA7B3] flex items-center justify-center text-2xl font-black text-white shadow-xl shadow-[#118B95]/30 border-4 border-white">
+              <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-brand-800 to-brand-500 flex items-center justify-center text-2xl font-black text-white shadow-xl shadow-brand-600/30 border-4 border-white">
                 {getInitials(user?.name)}
               </div>
               <div className="absolute -bottom-1 -right-1 w-5 h-5 bg-emerald-400 rounded-full border-2 border-white" title="Active" />
             </div>
             <div className="pb-2 flex-1 min-w-0">
-              <h2 className="text-xl font-black text-[#0D5A60] dark:text-white truncate">{user?.name || 'User'}</h2>
+              <h2 className="text-xl font-black text-brand-800 dark:text-white truncate">{user?.name || 'User'}</h2>
               <p className="text-sm text-gray-400 dark:text-slate-400 font-medium truncate">{user?.email}</p>
             </div>
             <div className="pb-3 shrink-0">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#E6F5F6] dark:bg-[#118B95]/10 text-[#0D5A60] dark:text-[#2AA7B3] text-xs font-black rounded-xl border border-[#93CFD4] dark:border-[#118B95]/30 uppercase tracking-wider">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-brand-50 dark:bg-brand-600/10 text-brand-800 dark:text-brand-500 text-xs font-black rounded-xl border border-brand-200 dark:border-brand-600/30 uppercase tracking-wider">
                 <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
                 </svg>
@@ -173,7 +173,7 @@ export default function Settings() {
 
         {/* ── Page Title ─────────────────────────────────────────── */}
         <div className="mb-6 px-1">
-          <h1 className="text-2xl font-black text-[#0D5A60] dark:text-white tracking-tight">Account Settings</h1>
+          <h1 className="text-2xl font-black text-brand-800 dark:text-white tracking-tight">Account Settings</h1>
           <p className="text-sm text-gray-400 dark:text-slate-400 mt-1 font-medium">Manage your personal information and change your password.</p>
         </div>
 
@@ -181,16 +181,16 @@ export default function Settings() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
 
           {/* Card 1: Personal Details */}
-          <div className="bg-white dark:bg-slate-800 rounded-3xl border border-gray-100 dark:border-slate-700 shadow-sm overflow-hidden flex flex-col hover:shadow-lg hover:shadow-[#118B95]/5 transition-all duration-300">
+          <div className="bg-white dark:bg-slate-800 rounded-3xl border border-gray-100 dark:border-slate-700 shadow-sm overflow-hidden flex flex-col hover:shadow-lg hover:shadow-brand-600/5 transition-all duration-300">
             
             {/* Card header bar */}
-            <div className="h-1 w-full bg-gradient-to-r from-[#118B95] to-[#2AA7B3]" />
+            <div className="h-1 w-full bg-gradient-to-r from-brand-600 to-brand-500" />
             
             <div className="p-7 flex flex-col flex-1">
               {/* Section Title */}
               <div className="flex items-center gap-3 mb-7">
-                <div className="w-10 h-10 rounded-2xl bg-[#E6F5F6] flex items-center justify-center shadow-sm">
-                  <svg className="w-5 h-5 text-[#118B95]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <div className="w-10 h-10 rounded-2xl bg-brand-50 flex items-center justify-center shadow-sm">
+                  <svg className="w-5 h-5 text-brand-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
                   </svg>
                 </div>
@@ -230,8 +230,8 @@ export default function Settings() {
 
                 <div>
                   <label className="block text-xs font-bold text-[#3F3F46]/60 dark:text-slate-400 uppercase tracking-widest mb-2">System Role</label>
-                  <div className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#E6F5F6] dark:bg-[#118B95]/10 border-2 border-[#93CFD4]/40 dark:border-[#118B95]/30 text-[#0D5A60] dark:text-[#2AA7B3] text-sm font-black rounded-2xl capitalize">
-                    <div className="w-2 h-2 rounded-full bg-[#118B95]" />
+                  <div className="inline-flex items-center gap-2 px-4 py-2.5 bg-brand-50 dark:bg-brand-600/10 border-2 border-brand-200/40 dark:border-brand-600/30 text-brand-800 dark:text-brand-500 text-sm font-black rounded-2xl capitalize">
+                    <div className="w-2 h-2 rounded-full bg-brand-600" />
                     {roleLabel}
                   </div>
                 </div>

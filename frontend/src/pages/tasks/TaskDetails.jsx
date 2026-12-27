@@ -76,7 +76,7 @@ export default function TaskDetails() {
       case 'COMPLETED':
         return 'bg-emerald-50 text-emerald-700 border-emerald-200';
       case 'IN_PROGRESS':
-        return 'bg-[#E6F5F6] text-[#0D5A60] border-[#93CFD4]';
+        return 'bg-brand-50 text-brand-800 border-brand-200';
       case 'TODO':
       default:
         return 'bg-slate-50 text-slate-600 border-slate-200';
@@ -106,7 +106,7 @@ export default function TaskDetails() {
     return (
       <DashboardLayout>
         <div className="flex flex-col items-center justify-center min-h-[60vh] gap-3">
-          <div className="w-9 h-9 border-4 border-[#118B95]/30 border-t-indigo-600 rounded-full animate-spin" />
+          <div className="w-9 h-9 border-4 border-brand-600/30 border-t-indigo-600 rounded-full animate-spin" />
           <span className="text-gray-400 text-[13.5px] font-semibold">Loading task information...</span>
         </div>
       </DashboardLayout>
@@ -122,7 +122,7 @@ export default function TaskDetails() {
           <p className="text-gray-500 text-[14px] max-w-sm leading-relaxed">{error || 'Task could not be found.'}</p>
           <button 
             onClick={() => navigate('/tasks')}
-            className="px-5 py-2.5 bg-[#118B95] hover:bg-[#0D5A60] text-white font-bold text-[13.5px] rounded-xl shadow-md shadow-indigo-100 cursor-pointer mt-2"
+            className="px-5 py-2.5 bg-brand-600 hover:bg-brand-800 text-white font-bold text-[13.5px] rounded-xl shadow-md shadow-indigo-100 cursor-pointer mt-2"
           >
             Back to Task List
           </button>
@@ -137,7 +137,7 @@ export default function TaskDetails() {
         
         {/* Navigation / Back breadcrumbs */}
         <div className="flex items-center gap-2 text-[13px] font-semibold text-gray-400">
-          <Link to="/tasks" className="hover:text-[#118B95]">Tasks</Link>
+          <Link to="/tasks" className="hover:text-brand-600">Tasks</Link>
           <span>/</span>
           <span className="text-indigo-950 truncate max-w-[200px]">Task #{task.id}</span>
         </div>
@@ -152,7 +152,7 @@ export default function TaskDetails() {
               <span className="text-[12px] text-gray-400 font-medium">Project:</span>
               <Link 
                 to={`/projects/${task.projectId}`} 
-                className="text-[12.5px] font-bold text-[#118B95] hover:text-indigo-800 transition-colors"
+                className="text-[12.5px] font-bold text-brand-600 hover:text-indigo-800 transition-colors"
               >
                 📁 {task.project?.name || `Project #${task.projectId}`}
               </Link>
@@ -165,7 +165,7 @@ export default function TaskDetails() {
               value={task.status}
               onChange={(e) => handleStatusChange(e.target.value)}
               disabled={user?.role === 'ADMIN'}
-              className="text-[13px] font-bold text-indigo-800 bg-[#E6F5F6] border border-indigo-100 px-3 py-1.5 rounded-xl cursor-pointer focus:outline-none disabled:opacity-50 disabled:cursor-not-allowed"
+              className="text-[13px] font-bold text-indigo-800 bg-brand-50 border border-indigo-100 px-3 py-1.5 rounded-xl cursor-pointer focus:outline-none disabled:opacity-50 disabled:cursor-not-allowed"
             >
               <option value="BACKLOG">📝 Backlog</option>
               <option value="TODO">⏳ To Do</option>
@@ -289,8 +289,8 @@ export default function TaskDetails() {
                         <span className="absolute left-[9px] top-6 w-[2px] h-[calc(100%+16px)] bg-gray-100" />
                       )}
                       
-                      <div className="w-5 h-5 rounded-full border-2 border-[#118B95] bg-white flex items-center justify-center flex-shrink-0 z-10">
-                        <span className="w-1.5 h-1.5 bg-[#118B95] rounded-full" />
+                      <div className="w-5 h-5 rounded-full border-2 border-brand-600 bg-white flex items-center justify-center flex-shrink-0 z-10">
+                        <span className="w-1.5 h-1.5 bg-brand-600 rounded-full" />
                       </div>
 
                       <div className="min-w-0 flex flex-col gap-0.5">
@@ -305,7 +305,7 @@ export default function TaskDetails() {
                         <p className="text-[12px] text-gray-500 leading-snug">
                           {act.description}
                         </p>
-                        <span className="text-[10px] text-[#118B95] font-bold">
+                        <span className="text-[10px] text-brand-600 font-bold">
                           By: {act.user?.name}
                         </span>
                       </div>
