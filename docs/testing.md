@@ -97,6 +97,7 @@ Test files mirror the source folders and end in `.test.ts` (backend) or `.test.j
 | Login and passwords | Login with correct and wrong details; password rules; change password; reset code storage, expiry and one-time use; first-login password change; session refresh |
 | Password reset safety | The reset code is only sent by email, never in the reply or the log; the reply is the same for unknown emails; codes and temporary passwords come from a secure random generator |
 | Reports | Unknown report types and filter values are refused before querying; tasks of deleted projects are left out |
+| Website and CORS | The backend can serve the built website: page addresses return the page, missing files and unknown API addresses return 404; in production only the websites listed in `CORS_ORIGIN` may call the API |
 | Rate limits | Login, reset-code guesses (per address and per email), reset-code requests and sign-ups are limited; successful logins are not counted |
 | Emails | Names and emails typed by users are shown as text, not HTML, in every email; every email uses the app name; on a server without email settings, email contents (reset codes, temporary passwords) are not written to the log |
 | Seed | Demo accounts only outside production; a production admin from settings; existing accounts are never changed |
@@ -185,7 +186,7 @@ The **Build and Test** workflow ([.github/workflows/ci.yml](../.github/workflows
 3. builds the app
 4. runs `npm test`
 
-A third job builds the backend and frontend Docker images, so a change that breaks the Docker build is caught before it is merged.
+A third job builds the backend, frontend and Render Docker images, so a change that breaks the Docker build is caught before it is merged.
 
 Run `npm run lint` in `backend/` and `frontend/` before pushing; the check fails on any lint error. The backend uses the recommended JavaScript and TypeScript rules ([eslint.config.mjs](../backend/eslint.config.mjs)); names starting with `_` may stay unused.
 
