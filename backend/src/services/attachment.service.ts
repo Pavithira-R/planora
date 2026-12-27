@@ -1,6 +1,6 @@
 import { prisma } from '../config/database';
 import { AppError } from '../utils/AppError';
-import { IN_ACTIVE_PROJECT } from '../utils/activeProject';
+import { ATTACHMENT_IN_ACTIVE_PROJECT, IN_ACTIVE_PROJECT } from '../utils/activeProject';
 import { ActivityType, Role } from '@prisma/client';
 import fs from 'fs';
 import { SocketService } from './socket.service';
@@ -173,7 +173,7 @@ export class AttachmentService {
 
   // ─── DELETE ATTACHMENT (DB & FILE SYSTEM) ────────────
   public static async deleteAttachment(attachmentId: number, userId: number, userRole: Role) {
-    const attachment = await prisma.attachment.findUnique({ where: { id: attachmentId } });
+    const attachment = await prisma.attachment.findUnique({ where: { id: attachmentId, ...ATTACHMENT_IN_ACTIVE_PROJECT } });
     if (!attachment) {
       throw new AppError('Attachment not found', 404);
     }
@@ -222,7 +222,7 @@ export class AttachmentService {
 
   // ─── RENAME ATTACHMENT ───────────────────────────────
   public static async renameAttachment(attachmentId: number, newFilename: string, userId: number, userRole: Role) {
-    const attachment = await prisma.attachment.findUnique({ where: { id: attachmentId } });
+    const attachment = await prisma.attachment.findUnique({ where: { id: attachmentId, ...ATTACHMENT_IN_ACTIVE_PROJECT } });
     if (!attachment) {
       throw new AppError('Attachment not found', 404);
     }

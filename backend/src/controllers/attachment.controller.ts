@@ -5,6 +5,7 @@ import { AuthenticatedRequest } from '../middlewares/auth.middleware';
 import { AppError } from '../utils/AppError';
 import { Role } from '@prisma/client';
 import fs from 'fs';
+import { ATTACHMENT_IN_ACTIVE_PROJECT } from '../utils/activeProject';
 import { prisma } from '../config/database';
 
 export class AttachmentController {
@@ -141,7 +142,7 @@ export class AttachmentController {
         throw new AppError('Invalid attachment ID', 400);
       }
 
-      const attachment = await prisma.attachment.findUnique({ where: { id: attachmentId } });
+      const attachment = await prisma.attachment.findUnique({ where: { id: attachmentId, ...ATTACHMENT_IN_ACTIVE_PROJECT } });
       if (!attachment) {
         throw new AppError('Attachment not found', 404);
       }
