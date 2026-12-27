@@ -80,7 +80,7 @@ jobs:
 
       # Builds the same images that docker compose uses, without starting them
       - name: Build backend image
-        run: docker build -t taskflow-backend:ci backend
+        run: docker build -t planora-backend:ci backend
 
       - name: Build frontend image
-        run: docker build -t taskflow-frontend:ci frontend
+        run: docker build -t planora-frontend:ci frontend
