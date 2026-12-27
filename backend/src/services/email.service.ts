@@ -2,6 +2,7 @@ import nodemailer from 'nodemailer';
 import { getOnboardingEmailTemplate } from '../templates/emails/onboarding.template';
 import { getForgotPasswordEmailTemplate } from '../templates/emails/forgot-password.template';
 import { SystemLogger } from '../utils/logger';
+import { APP_NAME } from '../config/brand';
 
 export interface EmailOptions {
   to: string;
@@ -53,7 +54,7 @@ ${options.text}
     }
 
     const mailOptions = {
-      from: `"TaskFlow Admin" <${smtpUser}>`,
+      from: `"${APP_NAME} Admin" <${smtpUser}>`,
       to: options.to,
       subject: options.subject,
       text: options.text,
@@ -90,9 +91,9 @@ ${options.text}
     role: string,
     tempPassword: string
   ): Promise<void> {
-    const subject = 'Welcome to TaskFlow - Account Created!';
+    const subject = `Welcome to ${APP_NAME} - Account Created!`;
     const frontendUrl = process.env.FRONTEND_URL || 'http://localhost:5173';
-    const text = `Hello ${name},\n\nYour account has been successfully created by the Administrator!\n\nYour credentials to sign in:\n- Login Page: ${frontendUrl}/login\n- Username/Email: ${email}\n- Temporary Password: ${tempPassword}\n\nNote: On your first login, you will be required to reset this password.\n\nBest regards,\nTaskFlow Team`;
+    const text = `Hello ${name},\n\nYour account has been successfully created by the Administrator!\n\nYour credentials to sign in:\n- Login Page: ${frontendUrl}/login\n- Username/Email: ${email}\n- Temporary Password: ${tempPassword}\n\nNote: On your first login, you will be required to reset this password.\n\nBest regards,\n${APP_NAME} Team`;
     const html = getOnboardingEmailTemplate(name, email, role, tempPassword);
 
     await this.sendEmail({
@@ -111,8 +112,8 @@ ${options.text}
     email: string,
     otp: string
   ): Promise<void> {
-    const subject = 'TaskFlow - Password Reset Verification Code';
-    const text = `Hi ${name},\n\nWe received a request to reset the password for your TaskFlow account.\n\nYour 6-digit verification code is: ${otp}\n\nThis code is valid for 10 minutes.\n\nBest regards,\nTaskFlow Team`;
+    const subject = `${APP_NAME} - Password Reset Verification Code`;
+    const text = `Hi ${name},\n\nWe received a request to reset the password for your ${APP_NAME} account.\n\nYour 6-digit verification code is: ${otp}\n\nThis code is valid for 10 minutes.\n\nBest regards,\n${APP_NAME} Team`;
     const html = getForgotPasswordEmailTemplate(name, otp);
 
     await this.sendEmail({

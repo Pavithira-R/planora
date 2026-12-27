@@ -1,12 +1,13 @@
 import swaggerJsdoc from 'swagger-jsdoc';
+import { APP_NAME } from './config/brand';
 
 const options = {
   definition: {
     openapi: '3.0.0',
     info: {
-      title: 'TaskFlow API Documentation',
+      title: `${APP_NAME} API Documentation`,
       version: '1.0.0',
-      description: 'API documentation for TaskFlow Task Management System - INTE 21323',
+      description: `API documentation for ${APP_NAME} Task Management System - INTE 21323`,
     },
     servers: [
       {

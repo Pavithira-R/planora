@@ -21,6 +21,18 @@ describe('email templates', () => {
     expect(html).not.toContain('href="https://evil.example"');
   });
 
+  it.each([
+    ['activation', () => getActivationEmailTemplate('Jane')],
+    ['deactivation', () => getDeactivationEmailTemplate('Jane')],
+    ['forgot password', () => getForgotPasswordEmailTemplate('Jane', '123456')],
+    ['onboarding', () => getOnboardingEmailTemplate('Jane', 'jane@example.com', 'COLLABORATOR', '@Tempabc1')],
+  ])('the %s email uses the app name', (_name, render) => {
+    const html = render();
+
+    expect(html).toContain('Planora');
+    expect(html).not.toContain('TaskFlow');
+  });
+
   it('the onboarding email still contains the login details', () => {
     const html = getOnboardingEmailTemplate('Jane', 'jane@example.com', 'COLLABORATOR', '@Temp0a1b2c3d1');
 

@@ -7,6 +7,7 @@ import { SystemLogger } from '../utils/logger';
 import { escapeHtml } from '../utils/escapeHtml';
 import bcrypt from 'bcryptjs';
 import { Role, UserStatus } from '@prisma/client';
+import { APP_NAME } from '../config/brand';
 
 const mapRoleIdToEnum = (roleId: unknown): Role => {
   const rid = parseInt(String(roleId));
@@ -169,23 +170,23 @@ export const rejectRegistrationRequest = async (req: Request, res: Response, nex
     await SystemLogger.log('USER_DISABLED', `Access request for ${request.name} (${request.email}) was rejected`);
 
     // 4. Send rejection email via SMTP
-    const subject = 'TaskFlow Access Request Update';
+    const subject = `${APP_NAME} Access Request Update`;
     const text = `Hello ${request.name},
  
-Thank you for your interest in TaskFlow.
+Thank you for your interest in ${APP_NAME}.
  
-We regret to inform you that your request for access to the TaskFlow workspace has been declined by the system administrator.
+We regret to inform you that your request for access to the ${APP_NAME} workspace has been declined by the system administrator.
  
 If you believe this was an error, please reach out to the administrator directly.
  
 Best regards,
-TaskFlow Administration`;
+${APP_NAME} Administration`;
 
     const html = `<div style="font-family: Arial, sans-serif; line-height: 1.6; color: #333;">
-      <h2 style="color: #dc2626;">TaskFlow Access Request Update</h2>
+      <h2 style="color: #dc2626;">${APP_NAME} Access Request Update</h2>
       <p>Hello <strong>${escapeHtml(request.name)}</strong>,</p>
-      <p>Thank you for your interest in TaskFlow.</p>
-      <p>We regret to inform you that your request for access to the TaskFlow workspace has been declined by the system administrator.</p>
+      <p>Thank you for your interest in ${APP_NAME}.</p>
+      <p>We regret to inform you that your request for access to the ${APP_NAME} workspace has been declined by the system administrator.</p>
       <p>If you believe this is an error, please contact the administrator directly.</p>
       <hr style="border: 0; border-top: 1px solid #e5e7eb; margin: 20px 0;" />
       <p style="font-size: 12px; color: #9ca3af;">This is an automated system notification.</p>

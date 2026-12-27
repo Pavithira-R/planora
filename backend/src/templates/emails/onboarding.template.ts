@@ -1,4 +1,5 @@
 import { escapeHtml } from '../../utils/escapeHtml';
+import { APP_NAME } from '../../config/brand';
 
 export const getOnboardingEmailTemplate = (
   name: string,
@@ -13,7 +14,7 @@ export const getOnboardingEmailTemplate = (
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Welcome to TaskFlow</title>
+  <title>Welcome to ${APP_NAME}</title>
 </head>
 <body style="margin:0;padding:0;background-color:#F0F4F5;font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;">
   <table width="100%" cellpadding="0" cellspacing="0" style="background-color:#F0F4F5;padding:40px 20px;">
@@ -36,7 +37,7 @@ export const getOnboardingEmailTemplate = (
                   <td style="width:14px;height:14px;background:#ffffff;border-radius:4px;"></td>
                 </tr>
               </table>
-              <h1 style="color:#ffffff;margin:0 0 8px;font-size:30px;font-weight:800;letter-spacing:-0.5px;">TaskFlow</h1>
+              <h1 style="color:#ffffff;margin:0 0 8px;font-size:30px;font-weight:800;letter-spacing:-0.5px;">${APP_NAME}</h1>
               <p style="color:rgba(255,255,255,0.75);margin:0;font-size:15px;font-weight:500;letter-spacing:0.3px;">Workspace Invitation</p>
             </td>
           </tr>
@@ -48,12 +49,12 @@ export const getOnboardingEmailTemplate = (
                   <span style="color:#118B95;font-size:36px;font-weight:700;line-height:72px;">👋</span>
                 </div>
               </div>
-              <h2 style="text-align:center;margin:0 0 8px;color:#0D5A60;font-size:26px;font-weight:800;letter-spacing:-0.3px;">Welcome to TaskFlow!</h2>
+              <h2 style="text-align:center;margin:0 0 8px;color:#0D5A60;font-size:26px;font-weight:800;letter-spacing:-0.3px;">Welcome to ${APP_NAME}!</h2>
               <p style="text-align:center;margin:0 0 32px;color:#64748B;font-size:15px;">Your workspace is ready.</p>
               
               <p style="font-size:16px;color:#3F3F46;margin:0 0 8px;"><strong>Hello ${escapeHtml(name)},</strong></p>
               <p style="font-size:15px;line-height:1.7;color:#64748B;margin:0 0 24px;">
-                An administrator has successfully created an account for you on the TaskFlow platform. You have been assigned the role of <strong style="color:#0D5A60;">${escapeHtml(role)}</strong>.
+                An administrator has successfully created an account for you on the ${APP_NAME} platform. You have been assigned the role of <strong style="color:#0D5A60;">${escapeHtml(role)}</strong>.
               </p>
 
               <!-- Credentials Box -->
@@ -70,7 +71,7 @@ export const getOnboardingEmailTemplate = (
               <!-- Action Button -->
               <div style="text-align:center;margin-bottom:32px;">
                 <a href="${loginUrl}" style="display:inline-block;background:linear-gradient(135deg,#118B95 0%,#0D5A60 100%);color:#ffffff;padding:16px 32px;text-decoration:none;border-radius:12px;font-weight:700;font-size:16px;box-shadow:0 4px 12px rgba(17,139,149,0.3);">
-                  Log In to TaskFlow
+                  Log In to ${APP_NAME}
                 </a>
               </div>
 
@@ -85,8 +86,8 @@ export const getOnboardingEmailTemplate = (
           <!-- Footer -->
           <tr>
             <td style="background-color:#F7F8F9;border-top:1px solid #E2E8F0;padding:24px 48px;text-align:center;">
-              <p style="margin:0 0 6px;color:#3F3F46;font-size:13px;font-weight:700;">TaskFlow Workspace</p>
-              <p style="margin:0;color:#94A3B8;font-size:12px;">© ${new Date().getFullYear()} TaskFlow. All rights reserved. · This is an automated message, please do not reply.</p>
+              <p style="margin:0 0 6px;color:#3F3F46;font-size:13px;font-weight:700;">${APP_NAME} Workspace</p>
+              <p style="margin:0;color:#94A3B8;font-size:12px;">© ${new Date().getFullYear()} ${APP_NAME}. All rights reserved. · This is an automated message, please do not reply.</p>
             </td>
           </tr>
         </table>
