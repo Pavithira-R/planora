@@ -12,6 +12,8 @@ interface EnvConfig {
   NODE_ENV: 'development' | 'production' | 'test';
   // How many reverse proxies sit in front of the server (0 = none)
   TRUST_PROXY: number;
+  // Websites allowed to call the API from another address (true = any, false = none)
+  CORS_ORIGIN: boolean | string[];
 
   // Database
   DATABASE_URL: string;
@@ -50,6 +52,16 @@ for (const key of requiredEnv) {
   }
 }
 
+/**
+ * CORS_ORIGIN is a comma-separated list of website addresses. Without it, any
+ * website may call the API during development and none in production, where the
+ * website and the API share one address.
+ */
+const parseCorsOrigin = (value: string | undefined): boolean | string[] => {
+  const origins = (value ?? '').split(',').map((origin) => origin.trim()).filter(Boolean);
+  return origins.length > 0 ? origins : process.env.NODE_ENV !== 'production';
+};
+
 export const config: EnvConfig = {
   // Server
   PORT: Number(process.env.PORT) || 5000,
@@ -57,6 +69,7 @@ export const config: EnvConfig = {
     (process.env.NODE_ENV as 'development' | 'production' | 'test') ||
     'development',
   TRUST_PROXY: Number(process.env.TRUST_PROXY) || 0,
+  CORS_ORIGIN: parseCorsOrigin(process.env.CORS_ORIGIN),
 
   // Database
   DATABASE_URL: process.env.DATABASE_URL!,

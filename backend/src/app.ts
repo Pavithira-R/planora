@@ -45,7 +45,7 @@ app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec, {
 
 // Security Middlewares
 app.use(helmet());
-app.use(cors());
+app.use(cors({ origin: config.CORS_ORIGIN }));
 
 // Parsing Middlewares
 app.use(express.json());
